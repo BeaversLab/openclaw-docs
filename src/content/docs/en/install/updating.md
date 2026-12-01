@@ -34,6 +34,11 @@ schema steps in place, then confirms readiness. It does not migrate a private
 state tree, run a Doctor chain, rebuild databases generically, or swap database
 files to publish the upgrade.
 
+Outside an update trial, startup's ACP metadata scan skips agents whose stores
+are already refused. The affected agent remains unavailable, with its name and
+repair command in the agent list and `openclaw status --all`; healthy agents
+keep serving. Trial startup retains its existing refusal and rollback behavior.
+
 A compatible schema step that preserves the derived minimum reader version
 needs no recovery image. Before a step raises that floor, boot records an
 independent preimage for the affected database. If the trial fails, the launcher
@@ -214,6 +219,8 @@ The Gateway's `update.run` and `openclaw update` both use one path:
    Gateway reports ready. After two failed starts, a configuration refusal
    (exit 78), or when the trial budget ends, it restores the previous release
    and recorded raised-floor database preimages.
+   Outside a trial, exit 78 restarts the child with the same crash backoff as
+   other failures: 1, 2, 5, 10, then 30 seconds.
 6. Preparation records refusals, already-current results, and failures before
    activation. It checks for an active trial while holding its preparation lock.
    After activation of a modern launcher trial, only the Gateway that is ready settles the run
@@ -227,7 +234,7 @@ The Gateway's `update.run` and `openclaw update` both use one path:
    completion, fail the update, or trigger rollback.
 8. The serving release updates installed plugins in the background, then reloads
    changed plugins through the existing runtime lifecycle. Plugin failures appear
-   in the same update details and warning count; they never fail the core update
+   in the same update details and warning count; timestamp-only install-record changes do not restart the Gateway. Plugin failures never fail the core update
    or trigger rollback.
 
 Packaged bundled plugins belong to the selected core release, not a second
@@ -470,8 +477,11 @@ Add a note here when a change alters a contract. A note about the in-place updat
 flow names the shipped-updater contract or unmoved route that it serves.
 
 Prepared-release plugin maintenance normally runs after the candidate has migrated
-state and reported ready. Downgrades retain pre-trial maintenance because older
-releases do not have the post-ready job and do not migrate the schema forward.
+state and reported ready. Lower-version candidates retain pre-trial maintenance
+only when neither declared schema is newer than the running core's. Missing
+schema metadata keeps the legacy behavior for older releases without the
+post-ready job. This guard lives in the installed updater; it does not change the
+behavior of the updater already shipped in beta.1 or beta.2.
 The previous Gateway no longer owns the shared state during post-ready maintenance,
 and plugin downloads and installs do not extend the restart outage. Core success
 is recorded first; final plugin results arrive later in the open details. The
@@ -482,7 +492,7 @@ update. Published compatible plugin versions load at the next Gateway start;
 `openclaw plugins update --all` finishes the rest. The next core update also retries.
 Core rollback does not wait for plugin maintenance, and a candidate that fails
 before readiness does not update plugins on an upgrade. The candidate must contain
-the post-ready maintenance call; the installed updater must contain the version-aware
+the post-ready maintenance call; the installed updater must contain the version-and-schema-aware
 pre-restart decision. A Git target with the same version string but an older revision
 does not receive plugin maintenance; run `openclaw plugins update --all` in that case.
 The internal maintenance-command result carries exact install-record hashes into
@@ -1029,6 +1039,22 @@ recovery, or an actionable failure. Lost ownership, named data risk, and
 unverifiable runtime identity still keep the Gateway stopped. The helper that starts the update must contain this
 change; staging a newer candidate cannot repair an older helper.
 
+Only an explicit `--timeout` bounds the migrated finalizer process; without
+one, finalization keeps running until it finishes. The waiting updater joins the
+worker's process tree before returning control to the managed helper. A
+finalizer stopped at that deadline, a killed waiting updater, and a killed
+worker all enter the same interrupted recovery that `openclaw update repair`
+runs: the helper waits for the worker's lease to settle, then either
+finishes the published candidate or keeps the previous installation, starts the
+Gateway, and verifies it. Recovery requires a successful health RPC and the
+expected version and build from the same authenticated connection; HTTP readiness
+or a recorded recovery result alone is not proof that the Gateway serves.
+Existing data-risk and process-ownership refusals still apply. The installed
+updater and its managed helper must contain these changes. A candidate installed
+by an older helper cannot retrofit its waiting parent or helper. Release-launcher
+trials have their own restart and rollback deadline and do not use the migrated
+finalizer.
+
 During overlapping Gateway restarts, config recovery reads health facts through
 the same isolated read-only transaction used for startup plugin metadata while
 the previous database owner is verified alive. It avoids copying unrelated
@@ -1067,6 +1093,9 @@ initiating process; only serializable options cross the migrated-update handoff.
 
 Native `openclaw update migrate` reports progress while inspecting configuration
 and schemas, capturing its database backup, and verifying the migrated schemas.
+Recovery copies use short filenames even when the state directory is deeply
+nested. The backup directory's `sources.json` maps each relative filename to its
+original absolute database path, independently of the recovery receipt or run history.
 Before reporting migration complete, the candidate checks configured and discovered
 nonheld agent databases against its schema and ownership requirements using the
 post-Doctor configuration. This includes stores startup can reopen after their
