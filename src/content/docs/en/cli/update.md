@@ -848,7 +848,8 @@ work, and retained generations. See
 for retention, cleanup warnings, and legacy recovery distinctions.
 
 Candidate SQLite migrations use whole-database `quick_check`, full integrity
-checks of rewritten or re-indexed tables, and foreign-key checks by default.
+checks of rewritten or re-indexed tables, and foreign-key checks by default. Agent
+database version steps check only the schema catalog and the tables they declare.
 Prepared-release updates (Git and npm, pnpm or Bun installs) refuse
 `--full-integrity-check` before creating a run; they do not support this selection.
 Run `openclaw doctor --fix --full-integrity-check` separately for full checks
@@ -997,6 +998,14 @@ omitted. An explicit `--timeout` takes precedence, and the overall update budget
 still bounds the Doctor process. On expiry, the updater stops the worker tree
 before continuing through its existing maintenance-warning or recovery path.
 Older targets retain their existing allowance and deadline behavior.
+
+On Windows, an in-place package updater with this protection checks the remaining
+budget before it stops a running Gateway. It reserves time for a local package-tree
+pass at the speed observed during updater retention, plus the service stop and
+replacement windows. If there is too little time left, retry without `--timeout`
+or with a larger overall budget. Passing the check does not guarantee completion:
+an interrupted Doctor must still prove its writers stopped. This check belongs
+to the installed updater, not the package it downloads.
 
 When `--timeout` is omitted, current CLI and RPC finalization do not add an aggregate
 activation deadline. Explicit operator limits and inherited activation allowances

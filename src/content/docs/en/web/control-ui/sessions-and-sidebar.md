@@ -17,10 +17,13 @@ Session-list failures appear in the sidebar while that list is active and clear
 when it recovers or you change filters. A failed session action, such as a
 rename, keeps its error with that action instead of adding a list error.
 
-On phones, swipe right starting within 32 CSS pixels of the chat’s left edge to
-open navigation, or tap **Expand sidebar** in the header. The opening strip starts
-after any device safe-area inset, including in landscape. Swipes farther inside
-the content stay with that content, such as a 3D viewer’s orbit controls.
+On phones, swipe right from the chat’s left edge to open navigation, or tap
+**Expand sidebar** in the header. On Android, start a little in from the screen
+edge to leave the system Back gesture alone: the first 80 CSS pixels of ordinary
+chat text or empty transcript space accept the swipe. Other mobile browsers keep
+their 32 CSS-pixel opening strip. Both are measured after any device safe-area
+inset, including in landscape. The wider Android strip does not extend over
+interactive content such as a 3D viewer or a code block.
 A deliberate edge swipe opens the full drawer while your finger is still down,
 rather than holding a partly clipped sidebar over the conversation. Short drags
 and vertical scrolling leave navigation closed. In the mobile browser, opening
@@ -697,7 +700,7 @@ The root menu keeps everyday actions together: **Pin/Unpin**, **Rename**, **Mark
 - **Move to group** includes **New group** and **Remove from group**. **Assign to** stays on the root menu when more than one eligible owner is available ([session ownership](/en/concepts/multi-user#assigning-an-owner)).
   **Search groups** matches canonically equivalent accented names without
   changing the stored group name; an unaccented query remains distinct.
-- **Fork session** creates a separate session; while the agent is replying, it forks from the last completed message. Forks of local folder and project sessions keep that workspace, so existing file references continue to open. **Fork from here** keeps the same local workspace as well.
+- **Fork session** creates a separate session; while the agent is replying, it forks from the last completed message. With the built-in OpenClaw API runner, you can fork a conversation that is longer than the model window. Older messages remain searchable in the fork even when they do not fit in the next model request. Forks of local folder and project sessions keep that workspace, so existing file references continue to open. **Fork from here** keeps the same local workspace as well.
 - **Copy link** copies the session link in one step. **Advanced → Copy details** offers the preview link, conversation text as Markdown, and the session ID, without duplicating the common session link. The link requires normal Gateway authentication and session access; copying it does not grant access. Markdown loads the available conversation history, not just the messages currently visible. Both copied Markdown and `/export` downloads retain the conversation's sender labels, so messages from different participants remain distinguishable. Records without exportable text, such as tool calls without text output, are omitted.
 - In the Control UI, `/export` and `/export-session` load the available conversation history before downloading Markdown through your browser, even when older messages have not been scrolled into view. If history cannot be read completely or the conversation changes while paging, the export fails instead of downloading a partial file; retry the command. These commands take no file path. An argument leaves the draft intact and shows how to retry. The server-side HTML export available through other clients keeps its separate workspace-path behavior.
 - The chat header's **Session sharing** control manages authenticated teammate visibility and membership. For a saved, non-incognito session, its creator or a Gateway admin can also enable world-readable, read-only public access.
