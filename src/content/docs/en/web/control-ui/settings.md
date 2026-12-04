@@ -33,7 +33,13 @@ Choosing **Set up a model** from a chat or a new session opens **Models** for th
 
 In **Models**, choose **Add account** to save a provider sign-in or API key for an agent.
 **Accounts** lists saved access; keys supplied by config or the environment stay
-managed at their source. **Sign out** removes a saved sign-in. Removing a provider
+managed at their source. **Sign out** removes a saved sign-in. When a provider
+plugin supports it, the account shows **Sign out on this device** (removes the
+saved sign-in from this Gateway only; the provider grant and other devices keep
+working) and **Disconnect account** (asks the provider to revoke the grant, then
+removes the saved sign-in; if the provider refuses, the sign-in stays saved and
+you can try again). The plugin may name the disconnect action and add a link to
+the provider's connected-apps page. Removing a provider
 also removes its saved accounts and may stop active replies; the confirmation
 explains whether shared accounts and other agents are affected.
 
@@ -66,6 +72,8 @@ To set one agent's utility model, open **Settings → Agents → Overview → Ut
 Inbox account alerts distinguish **Sign in** from **Update API key**. Accounts without a known recovery method show **Review account**. These actions open **Models** so you can repair the saved account.
 
 Open panels share provider sign-in status. Configuration edits keep that status until the Gateway publishes updated authentication information; credential changes, reconnects, and expiry deadlines still refresh it.
+
+A Gateway without a model opens first-run **Models** (`/settings/model-providers?firstRun=1`), the same page as **Settings → Models** for the agent the app is using. Models found on the Gateway's computer, such as an on-device model or a saved sign-in, appear above **Connect a provider**; nothing is tested or used until you choose it. **Find local models** checks local model servers such as Ollama, LM Studio and llama.cpp. A model activated from these first-run choices opens guided setup when it answers; an already configured model offers **Check model**, then **Continue setup**.
 
 During first-run **Models**, reloading the browser resumes an unfinished provider wizard on the same running Gateway without repeating your answers. Continue from its current question, or choose **Cancel** to release provider choices once the Gateway confirms cancellation. Unsubmitted input is not saved. If the Gateway restarted or no longer has the wizard, **Check again** refreshes the current setup without starting another provider attempt; the recovery guard remains until a model can be verified or the pending attempt expires.
 

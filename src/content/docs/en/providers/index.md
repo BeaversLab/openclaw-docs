@@ -48,6 +48,7 @@ Looking for chat channel docs (WhatsApp/Telegram/Discord/Slack/Mattermost (plugi
 - [GitHub Copilot](/en/providers/github-copilot)
 - [GMI Cloud](/en/providers/gmi)
 - [Google (Gemini)](/en/providers/google)
+- [Google AI Ultra plan](/en/providers/google-ai-ultra-plan)
 - [Gradium](/en/providers/gradium)
 - [Groq (LPU inference)](/en/providers/groq)
 - [Hugging Face (Inference)](/en/providers/huggingface)
