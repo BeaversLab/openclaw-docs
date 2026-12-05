@@ -30,7 +30,9 @@ subsystem references.
 The built-in `gateway` tool dispatches config reads directly through the Gateway
 that admitted the agent run, without opening a loopback WebSocket. Explicit
 `gatewayUrl` or `gatewayToken` overrides and standalone local agents still use
-the Gateway client. Both paths use the same config handlers and read scopes.
+the Gateway client. Explicit overrides request only `operator.read`. The default
+connection lets owner turns request the admin `config.get` projection; hosted
+dispatch still limits the request to the admitted operator’s scopes.
 
 <Note>
 Control-plane writes (`config.apply`, `config.patch`, `update.run`) are
@@ -54,7 +56,8 @@ openclaw gateway call config.patch --params '{
 `config.patch` records explicitly supplied values in the config file even when
 they equal the current runtime defaults. Unchanged runtime defaults stay omitted. Its
 successful response includes `changedPaths`, the effective runtime paths changed
-after validation and secret restoration, or `[]` for a no-op. These paths contain
+after validation and secret restoration, or `[]` for a no-op. Adding or removing
+an empty section includes its path even when no service needs to reload. These paths contain
 no configuration values; clients can use them to distinguish a channel change
 from an unrelated write even when secret values are redacted.
 

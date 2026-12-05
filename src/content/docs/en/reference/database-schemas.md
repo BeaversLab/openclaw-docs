@@ -524,6 +524,7 @@ reader job. Open the page that matches your task and stay there.
 | [Per-person and companion storage](/en/reference/database-schemas/personal-data)                  | Personal GitHub connections, personal model accounts, and Apple companion delivery journals.             |
 | [Storage changes and release preflight](/en/reference/database-schemas/storage-changes)           | Preparing for another backend, the material-change review checkpoint, and `openclaw database preflight`. |
 | [Database access in workers](/en/reference/database-schemas/worker-access)                        | Moving runtime reads and writes off the Gateway main thread while preserving their owners.               |
+| [Database code change rules](/en/reference/database-schemas/code-change-rules)                    | Changing SQL, database workers, transactions, integrity checks, or DB-backed caches.                     |
 | [Worker migration inventory](/en/reference/database-schemas/worker-access-inventory)              | Reproducing the synchronous-access inventory and choosing the next migration.                            |
 | [Agent schema history](/en/reference/database-schemas/agent-schema-history)                       | Per-agent database schema versions, their changes, and their first releases.                             |
 | [State schema history](/en/reference/database-schemas/state-schema-history)                       | Shared state database schema versions, their changes, and their first releases.                          |

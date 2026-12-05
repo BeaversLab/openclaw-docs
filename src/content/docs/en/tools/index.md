@@ -158,21 +158,29 @@ capabilities. Local sessions without channel bindings and scheduled runs retain
 configured-channel discovery. This reduces prompt overhead without a new setting;
 bindings select what the schema advertises, while normal delivery permissions
 still govern execution. Unchanged bindings and capabilities produce stable schema
-bytes regardless of plugin registration order.
+bytes regardless of plugin registration order. Channel-specific parameters, such
+as Discord guild and role fields, come from the owning channel plugin, so a turn
+carries them only when that channel is in scope and advertises an action that
+reads them.
 
 Completion and settle turns with a source-bound `message` grant may send text,
 `media`, or `attachments`, including media-only replies, the optional `caption`,
 and file metadata (`filename`, `contentType`, or `mimeType`).
-`MEDIA:` directives and remote Markdown images use the normal outbound media policy.
-Local files supplied through `media`, `attachments`, or `MEDIA:` must be within
-the allowed `mediaAccess.localRoots`; local Markdown image paths stay literal text.
+`MEDIA:` directives, explicit Markdown file links such as `[Download](file:///workspace/report.zip)`,
+and remote Markdown images use the normal outbound media policy. File links become
+attachments, not browser-local download URLs. Local files supplied through `media`,
+`attachments`, `MEDIA:`, or file links must be within the allowed
+`mediaAccess.localRoots`; local Markdown image paths stay literal text.
 The action stays `send`; channel, account, destination, and thread stay locked to
 the current conversation. `replyTo` may name the current message or thread, but
 cannot select another reply target. Inline reply and `audio_as_voice` directives
 remain unavailable on this restricted grant.
 
-In Control UI/Webchat, publish a local HTML report to the current conversation
-with `message(action=send, media=<path>)`, omitting the target. OpenClaw checks the
+In Control UI/WebChat, reply to the current conversation with
+`message(action=send, media=<path>)`. Omit `channel` and `target` when possible.
+If supplied, `channel="webchat"` and the exact current session key as `target`
+still refer to this conversation; they cannot send to another WebChat session.
+To publish a local HTML report this way, OpenClaw checks the
 current file-read and delivery permissions, validates the HTML, and saves an
 attachment snapshot. A parent agent can publish its final revision of a child
 agent's report using its own read permission. Use self-contained HTML; relative
