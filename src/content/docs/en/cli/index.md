@@ -25,7 +25,7 @@ Setup commands by intent:
 | Area                         | Commands                                                                                                                                                                                                                              |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Setup and onboarding         | [`openclaw`](/en/cli/openclaw) · [`setup`](/en/cli/setup) · [`onboard`](/en/cli/onboard) · [`configure`](/en/cli/configure) · [`config`](/en/cli/config) · [`completion`](/en/cli/completion) · [`doctor`](/en/cli/doctor) · [`dashboard`](/en/cli/dashboard) |
-| Reset, backup, and migration | [`backup`](/en/cli/backup) · [`database`](/en/cli#database) · [`migrate`](/en/cli/migrate) · [`reset`](/en/cli/reset) · [`uninstall`](/en/cli/uninstall) · [`update`](/en/cli/update)                                                                   |
+| Reset, backup, and migration | [`backup`](/en/cli/backup) · [`database`](/en/cli#database) · [`migrate`](/en/cli/migrate) · [`storage`](/en/cli/storage) · [`reset`](/en/cli/reset) · [`uninstall`](/en/cli/uninstall) · [`update`](/en/cli/update)                                       |
 | Messaging and agents         | [`message`](/en/cli/message) · [`agent`](/en/cli/agent) · [`agents`](/en/cli/agents) · [`templates`](/en/cli/templates) · [`attach`](/en/cli/attach) · [`acp`](/en/cli/acp) · [`mcp`](/en/cli/mcp)                                                         |
 | Health and sessions          | [`status`](/en/cli/status) · [`health`](/en/cli/health) · [`triage`](/en/cli/triage) · [`sessions`](/en/cli/sessions) · [`resume`](/en/cli/resume) · [`audit`](/en/cli/audit)                                                                           |
 | Gateway and logs             | [`gateway`](/en/cli/gateway) · [`logs`](/en/cli/logs) · [`system`](/en/cli/system)                                                                                                                                                             |
@@ -187,6 +187,10 @@ openclaw [--dev] [--profile <name>] <command>
     list
     plan <provider>
     apply <provider>
+  storage
+    list
+    init <name>
+    test <name>
   security
     audit
   secrets
@@ -309,6 +313,15 @@ openclaw [--dev] [--profile <name>] <command>
     bind
     unbind
     set-identity
+  templates
+    create
+    draft
+    validate
+    dev
+    build
+    inspect
+    add <source>
+    release <agent-id>
   attach
   acp
   mcp

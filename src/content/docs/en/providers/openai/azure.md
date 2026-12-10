@@ -125,6 +125,5 @@ routes** accordion under [Advanced configuration](/en/providers/openai/advanced#
 For chat or Responses traffic on Azure (beyond image generation), use the
 onboarding flow or a dedicated Azure provider config; `openai.baseUrl` alone
 does not pick up the Azure API/auth shape. A separate
-`azure-openai-responses/*` provider exists; see the [Server-side compaction
-accordion](/en/providers/openai/advanced#server-side-compaction-responses-api).
+`azure-openai-responses/*` provider exists.
 </Note>

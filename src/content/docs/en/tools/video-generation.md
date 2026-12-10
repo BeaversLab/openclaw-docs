@@ -102,58 +102,47 @@ of failing the task if local persistence rejects an oversized file.
 
 ## Supported providers
 
-| Provider              | Default model                   | Text | Image ref                                            | Video ref                                       | Auth                                     |
-| --------------------- | ------------------------------- | :--: | ---------------------------------------------------- | ----------------------------------------------- | ---------------------------------------- |
-| Alibaba               | `wan2.6-t2v`                    |  ✓   | Local or remote (i2v and Wan 2.7)                    | Yes (remote URL)                                | `MODELSTUDIO_API_KEY`                    |
-| BytePlus plugin       | `seedance-1-0-pro-250528`       |  ✓   | Up to 2 images (first + last frame)                  | -                                               | `BYTEPLUS_API_KEY`                       |
-| BytePlus 1.5 plugin   | `seedance-1-5-pro-251215`       |  ✓   | Up to 2 images (first + last frame via role)         | -                                               | `BYTEPLUS_API_KEY`                       |
-| BytePlus Seedance 2.0 | `dreamina-seedance-2-0-260128`  |  ✓   | Up to 9 reference images                             | Up to 3 videos                                  | `BYTEPLUS_API_KEY`                       |
-| ComfyUI               | `workflow`                      |  ✓   | 1 image                                              | -                                               | `COMFY_API_KEY` or `COMFY_CLOUD_API_KEY` |
-| DeepInfra             | `Pixverse/Pixverse-T2V`         |  ✓   | -                                                    | -                                               | `DEEPINFRA_API_KEY`                      |
-| fal                   | `fal-ai/minimax/video-01-live`  |  ✓   | 1 image; up to 9 with Seedance reference-to-video    | Up to 3 videos with Seedance reference-to-video | `FAL_KEY`                                |
-| Google                | `veo-3.1-fast-generate-preview` |  ✓   | 1 image                                              | 1 video                                         | `GEMINI_API_KEY`                         |
-| Kie AI                | `kling-2.6/text-to-video`       |  ✓   | 1 local or remote image                              | -                                               | `KIE_API_KEY`                            |
-| MiniMax               | `MiniMax-Hailuo-2.3`            |  ✓   | 1 image                                              | -                                               | `MINIMAX_API_KEY` or MiniMax OAuth       |
-| Novita                | `wan2.6-t2v`                    |  ✓   | 1 image (URL or local file)                          | -                                               | `NOVITA_API_KEY`                         |
-| OpenRouter            | `google/veo-3.1-fast`           |  ✓   | Up to 4 images (first/last frame or references)      | -                                               | `OPENROUTER_API_KEY`                     |
-| PixVerse              | `v6`                            |  ✓   | 1 local or remote image                              | -                                               | `PIXVERSE_API_KEY`                       |
-| Qwen                  | `wan2.6-t2v`                    |  ✓   | Local or remote (i2v and Wan 2.7)                    | Yes (remote URL)                                | `QWEN_API_KEY`                           |
-| Runway                | `gen4.5`                        |  ✓   | 1 image                                              | 1 video                                         | `RUNWAYML_API_SECRET`                    |
-| Together              | `Wan-AI/wan2.7-t2v`             |  ✓   | `Wan-AI/wan2.7-i2v` only                             | -                                               | `TOGETHER_API_KEY`                       |
-| Vydra                 | `veo3`                          |  ✓   | 1 image (`kling`)                                    | -                                               | `VYDRA_API_KEY`                          |
-| xAI                   | `grok-imagine-video`            |  ✓   | Classic: 1 first frame or 7 references; 1.5: 1 frame | Classic: 1 video                                | `XAI_API_KEY`                            |
-| Z.AI                  | `cogvideox-3`                   |  ✓   | 1 image (URL or local file)                          | -                                               | `ZAI_API_KEY`                            |
+{/* openclaw-plugin-inventory:video-start */}
+
+<!-- Generated from plugin manifests. Run `pnpm plugins:inventory:gen` to rebuild. -->
+
+These repository plugins serve video generation, and availability on your host depends on installation, configuration, and credentials.
+Run `openclaw infer video providers` to see providers on this host.
+
+| Provider id      | Plugin                                      | Availability                                                    |
+| ---------------- | ------------------------------------------- | --------------------------------------------------------------- |
+| `alibaba`        | [alibaba](/en/plugins/reference/alibaba)       | Included in OpenClaw                                            |
+| `byteplus`       | [byteplus](/en/plugins/reference/byteplus)     | [Install separately](/en/plugins/reference/byteplus#distribution)  |
+| `comfy`          | [comfy](/en/plugins/reference/comfy)           | [Install separately](/en/plugins/reference/comfy#distribution)     |
+| `deepinfra`      | [deepinfra](/en/plugins/reference/deepinfra)   | [Install separately](/en/plugins/reference/deepinfra#distribution) |
+| `fal`            | [fal](/en/plugins/reference/fal)               | Included in OpenClaw                                            |
+| `google`         | [google](/en/plugins/reference/google)         | Included in OpenClaw                                            |
+| `kie`            | [kie](/en/plugins/reference/kie)               | Included in OpenClaw                                            |
+| `minimax`        | [minimax](/en/plugins/reference/minimax)       | Included in OpenClaw                                            |
+| `minimax-portal` | [minimax](/en/plugins/reference/minimax)       | Included in OpenClaw                                            |
+| `novita`         | [novita](/en/plugins/reference/novita)         | [Install separately](/en/plugins/reference/novita#distribution)    |
+| `openrouter`     | [openrouter](/en/plugins/reference/openrouter) | Included in OpenClaw                                            |
+| `pixverse`       | [pixverse](/en/plugins/reference/pixverse)     | [Install separately](/en/plugins/reference/pixverse#distribution)  |
+| `qwen`           | [qwen](/en/plugins/reference/qwen)             | [Install separately](/en/plugins/reference/qwen#distribution)      |
+| `runway`         | [runway](/en/plugins/reference/runway)         | Included in OpenClaw                                            |
+| `together`       | [together](/en/plugins/reference/together)     | Included in OpenClaw                                            |
+| `vydra`          | [vydra](/en/plugins/reference/vydra)           | [Install separately](/en/plugins/reference/vydra#distribution)     |
+| `xai`            | [xai](/en/plugins/reference/xai)               | Included in OpenClaw                                            |
+| `zai`            | [zai](/en/plugins/reference/zai)               | [Install separately](/en/plugins/reference/zai#distribution)       |
+
+{/* openclaw-plugin-inventory:video-end */}
 
 Some providers accept additional or alternate API key env vars. See
 individual [provider pages](#related) for details.
 
 Run `video_generate action=list` to inspect available providers, models, and
-runtime modes at runtime.
+runtime modes at runtime. The models it prints are examples, not the provider's
+full catalog: pass any model id the provider serves as `<provider>/<model id>`.
 
 ### Capability matrix
 
-The explicit mode contract used by `video_generate`, contract tests, and
-the shared live sweep:
-
-| Provider   | `generate` | `imageToVideo` | `videoToVideo` | Shared live lanes                                                                                                                       |
-| ---------- | :--------: | :------------: | :------------: | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Alibaba    |     ✓      |       ✓        |       ✓        | `generate`, local `imageToVideo` (default routes to `wan2.6-i2v`); `videoToVideo` needs remote `http(s)` video URLs                     |
-| BytePlus   |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
-| ComfyUI    |     ✓      |       ✓        |       -        | Not in the shared sweep; workflow-specific coverage lives with Comfy tests                                                              |
-| DeepInfra  |     ✓      |       -        |       -        | `generate`; native DeepInfra video schemas are text-to-video in the plugin contract                                                     |
-| fal        |     ✓      |       ✓        |       ✓        | `generate`, `imageToVideo`; `videoToVideo` only when using Seedance reference-to-video                                                  |
-| Google     |     ✓      |       ✓        |       ✓        | `generate`, `imageToVideo`; shared `videoToVideo` skipped because the current buffer-backed Gemini/Veo sweep does not accept that input |
-| Kie AI     |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
-| MiniMax    |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
-| Novita     |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
-| OpenRouter |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
-| PixVerse   |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
-| Qwen       |     ✓      |       ✓        |       ✓        | `generate`, local `imageToVideo` (default routes to `wan2.6-i2v`); `videoToVideo` needs remote `http(s)` video URLs                     |
-| Runway     |     ✓      |       ✓        |       ✓        | `generate`, `imageToVideo`; `videoToVideo` runs only when the selected model is `runway/aleph2`                                         |
-| Together   |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
-| Vydra      |     ✓      |       ✓        |       -        | `generate`; shared `imageToVideo` skipped because `veo3` is text-only and `kling` requires a remote image URL                           |
-| xAI        |     ✓      |       ✓        |       ✓        | Classic supports all modes; Video 1.5 is image-to-video only; remote MP4 input keeps `videoToVideo` out of the shared sweep             |
-| Z.AI       |     ✓      |       ✓        |       -        | `generate`, `imageToVideo`                                                                                                              |
+Modes depend on the selected provider and model. Inspect `video_generate action=list`
+for runtime capabilities rather than treating example models as the full catalog.
 
 ## Tool parameters
 
@@ -478,11 +467,13 @@ OpenClaw does not append auto-detected providers.
     do not accept aspect-ratio or resolution overrides. Extension accepts 2-10
     seconds.
 
-    `grok-imagine-video-1.5` is image-to-video only: provide exactly one image.
+    `grok-imagine-video-1.5` supports text-to-video or one first-frame image.
     It supports 1-15 seconds and `480P`, `720P`, or `1080P`, defaulting to
-    `480P`; omit `aspectRatio` to inherit the source image ratio. The preview
+    `480P`; a first-frame image fixes the output aspect ratio. The preview
     and dated 1.5 identifiers receive the same validation and are forwarded
-    unchanged.
+    unchanged. Prompt-only generation supports native `1080P`, as documented in
+    the [xAI generation guide](https://docs.grok.com/developers/model-capabilities/video/generation)
+    (checked December 7, 2026).
 
   </Accordion>
   <Accordion title="Z.AI">

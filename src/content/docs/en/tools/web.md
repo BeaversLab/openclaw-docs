@@ -156,24 +156,37 @@ whitespace. For example, `SearXNG` selects the existing `searxng` provider.
 
 ### Provider comparison
 
-| Provider                                         | Result style                                       | Filters                                          | API key                                                                                 |
-| ------------------------------------------------ | -------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| [Brave](/en/tools/brave-search)                     | Structured snippets                                | Country, language, time, `llm-context` mode      | `BRAVE_API_KEY`                                                                         |
-| [Codex Hosted Search](/en/plugins/codex-harness)    | AI-synthesized + source URLs                       | Domains, context size, user location             | None; uses Codex/OpenAI sign-in                                                         |
-| [DeepSeek](/en/providers/deepseek#web-search)       | Structured results with model-oriented summaries   | Query operators: sites, language, dates          | `DEEPSEEK_API_KEY`                                                                      |
-| [DuckDuckGo](/en/tools/duckduckgo-search)           | Structured snippets                                | --                                               | None (key-free)                                                                         |
-| [Exa](/en/tools/exa-search)                         | Structured + extracted                             | Neural/keyword mode, date, content extraction    | `EXA_API_KEY`                                                                           |
-| [Firecrawl](/en/tools/firecrawl)                    | Structured snippets                                | Via `firecrawl_search` tool                      | `FIRECRAWL_API_KEY`                                                                     |
-| [Gemini](/en/tools/gemini-search)                   | AI-synthesized + citations                         | --                                               | `GEMINI_API_KEY`                                                                        |
-| [Grok](/en/tools/grok-search)                       | AI-synthesized + citations                         | --                                               | xAI OAuth, `XAI_API_KEY`, or `plugins.entries.xai.config.webSearch.apiKey`              |
-| [Kimi](/en/tools/kimi-search)                       | Structured results with titles, URLs, and snippets | --                                               | `KIMI_API_KEY` / `MOONSHOT_API_KEY`                                                     |
-| [MiniMax Search](/en/tools/minimax-search)          | Structured snippets                                | Region (`global` / `cn`)                         | `MINIMAX_CODE_PLAN_KEY` / `MINIMAX_CODING_API_KEY` / `MINIMAX_OAUTH_TOKEN`              |
-| [Ollama Web Search](/en/tools/ollama-search)        | Structured snippets                                | --                                               | None for signed-in local hosts; `OLLAMA_API_KEY` for direct `https://ollama.com` search |
-| [Parallel](/en/tools/parallel-search)               | Dense excerpts ranked for LLM context              | --                                               | `PARALLEL_API_KEY` (paid)                                                               |
-| [Parallel Search (Free)](/en/tools/parallel-search) | Dense excerpts ranked for LLM context              | --                                               | None (free Search MCP)                                                                  |
-| [Perplexity](/en/tools/perplexity-search)           | Structured snippets                                | Country, language, time, domains, content limits | `PERPLEXITY_API_KEY` / `OPENROUTER_API_KEY`                                             |
-| [SearXNG](/en/tools/searxng-search)                 | Structured snippets                                | Categories, language                             | None (self-hosted)                                                                      |
-| [Tavily](/en/tools/tavily)                          | Structured snippets                                | Via `tavily_search` tool                         | `TAVILY_API_KEY`                                                                        |
+{/* openclaw-plugin-inventory:web-start */}
+
+<!-- Generated from plugin manifests. Run `pnpm plugins:inventory:gen` to rebuild. -->
+
+These repository plugins serve web search, and availability on your host depends on installation, configuration, and credentials.
+Run `openclaw infer web providers` to see providers on this host.
+
+| Provider id      | Plugin                                      | Availability                                                     |
+| ---------------- | ------------------------------------------- | ---------------------------------------------------------------- |
+| `brave`          | [brave](/en/plugins/reference/brave)           | [Install separately](/en/plugins/reference/brave#distribution)      |
+| `clawrouter`     | [clawrouter](/en/plugins/reference/clawrouter) | Included in OpenClaw                                             |
+| `codex`          | [codex](/en/plugins/reference/codex)           | [Install separately](/en/plugins/reference/codex#distribution)      |
+| `deepseek`       | [deepseek](/en/plugins/reference/deepseek)     | [Install separately](/en/plugins/reference/deepseek#distribution)   |
+| `duckduckgo`     | [duckduckgo](/en/plugins/reference/duckduckgo) | [Install separately](/en/plugins/reference/duckduckgo#distribution) |
+| `exa`            | [exa](/en/plugins/reference/exa)               | [Install separately](/en/plugins/reference/exa#distribution)        |
+| `firecrawl`      | [firecrawl](/en/plugins/reference/firecrawl)   | [Install separately](/en/plugins/reference/firecrawl#distribution)  |
+| `firecrawl-free` | [firecrawl](/en/plugins/reference/firecrawl)   | [Install separately](/en/plugins/reference/firecrawl#distribution)  |
+| `gemini`         | [google](/en/plugins/reference/google)         | Included in OpenClaw                                             |
+| `grok`           | [xai](/en/plugins/reference/xai)               | Included in OpenClaw                                             |
+| `kimi`           | [moonshot](/en/plugins/reference/moonshot)     | [Install separately](/en/plugins/reference/moonshot#distribution)   |
+| `minimax`        | [minimax](/en/plugins/reference/minimax)       | Included in OpenClaw                                             |
+| `ollama`         | [ollama](/en/plugins/reference/ollama)         | Included in OpenClaw                                             |
+| `parallel`       | [parallel](/en/tools/parallel-search)          | [Install separately](/en/tools/parallel-search)                     |
+| `parallel-free`  | [parallel](/en/tools/parallel-search)          | [Install separately](/en/tools/parallel-search)                     |
+| `perplexity`     | [perplexity](/en/plugins/reference/perplexity) | [Install separately](/en/plugins/reference/perplexity#distribution) |
+| `searxng`        | [searxng](/en/plugins/reference/searxng)       | [Install separately](/en/plugins/reference/searxng#distribution)    |
+| `tavily`         | [tavily](/en/plugins/reference/tavily)         | [Install separately](/en/plugins/reference/tavily#distribution)     |
+
+{/* openclaw-plugin-inventory:web-end */}
+
+The setup guides above describe authentication and result styles for selected providers.
 
 ## Result shape
 
@@ -661,7 +674,7 @@ every provider. xAI credentials are always required.
             baseUrl: "https://api.x.ai/v1", // optional, overrides webSearch.baseUrl
             inlineCitations: false,
             maxTurns: 2,
-            timeoutSeconds: 30,
+            timeoutSeconds: 60,
             cacheTtlMinutes: 15,
           },
           webSearch: {

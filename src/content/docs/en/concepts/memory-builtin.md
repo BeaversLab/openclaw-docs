@@ -100,28 +100,48 @@ GGUF file:
       provider: "local",
       fallback: "none",
       local: {
-        modelPath: "~/.openclaw/models/llama.cpp/hf_ggml-org_embeddinggemma-300m-qat-Q8_0.gguf",
+        modelPath: "hf:ggml-org/embeddinggemma-2-GGUF/embeddinggemma-2-Q8_0.gguf",
       },
     },
   },
 }
 ```
 
+This selects EmbeddingGemma 2 explicitly. Existing managed local-memory routers
+retain their previous embedding model through Doctor; see
+[upgrading local embeddings](/en/plugins/llama-cpp#upgrading-local-embeddings) before
+changing the model of an existing index.
+
 ## Supported embedding providers
 
-| Provider          | ID                  | Notes                               |
-| ----------------- | ------------------- | ----------------------------------- |
-| Bedrock           | `bedrock`           | Uses the AWS credential chain       |
-| DeepInfra         | `deepinfra`         | Default: `BAAI/bge-m3`              |
-| Gemini            | `gemini`            | Supports multimodal (image + audio) |
-| GitHub Copilot    | `github-copilot`    | Uses your Copilot subscription      |
-| LM Studio         | `lmstudio`          | Local/self-hosted                   |
-| Local             | `local`             | OpenClaw-managed llama.cpp server   |
-| Mistral           | `mistral`           |                                     |
-| Ollama            | `ollama`            | Local/self-hosted                   |
-| OpenAI            | `openai`            | Default: `text-embedding-3-small`   |
-| OpenAI-compatible | `openai-compatible` | Generic `/v1/embeddings` endpoint   |
-| Voyage            | `voyage`            |                                     |
+{/* openclaw-plugin-inventory:embedding-start */}
+
+<!-- Generated from plugin manifests. Run `pnpm plugins:inventory:gen` to rebuild. -->
+
+These repository plugins serve memory embeddings, and availability on your host depends on installation, configuration, and credentials.
+Run `openclaw infer embedding providers` to see providers on this host.
+
+| Provider id      | Plugin                                              | Availability                                                         |
+| ---------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
+| `bedrock`        | [amazon-bedrock](/en/plugins/reference/amazon-bedrock) | [Install separately](/en/plugins/reference/amazon-bedrock#distribution) |
+| `clawrouter`     | [clawrouter](/en/plugins/reference/clawrouter)         | Included in OpenClaw                                                 |
+| `deepinfra`      | [deepinfra](/en/plugins/reference/deepinfra)           | [Install separately](/en/plugins/reference/deepinfra#distribution)      |
+| `gemini`         | [google](/en/plugins/reference/google)                 | Included in OpenClaw                                                 |
+| `github-copilot` | [github-copilot](/en/plugins/reference/github-copilot) | Included in OpenClaw                                                 |
+| `google`         | [google](/en/plugins/reference/google)                 | Included in OpenClaw                                                 |
+| `lmstudio`       | [lmstudio](/en/plugins/reference/lmstudio)             | Included in OpenClaw                                                 |
+| `local`          | [llama-cpp](/en/plugins/reference/llama-cpp)           | Included in OpenClaw                                                 |
+| `mistral`        | [mistral](/en/plugins/reference/mistral)               | [Install separately](/en/plugins/reference/mistral#distribution)        |
+| `ollama`         | [ollama](/en/plugins/reference/ollama)                 | Included in OpenClaw                                                 |
+| `omlx`           | [omlx](/en/plugins/reference/omlx)                     | Included in OpenClaw                                                 |
+| `openai`         | [openai](/en/plugins/reference/openai)                 | Included in OpenClaw                                                 |
+| `qianfan`        | [qianfan](/en/plugins/reference/qianfan)               | [Install separately](/en/plugins/reference/qianfan#distribution)        |
+| `voyage`         | [voyage](/en/plugins/reference/voyage)                 | [Install separately](/en/plugins/reference/voyage#distribution)         |
+
+{/* openclaw-plugin-inventory:embedding-end */}
+
+Configured OpenAI-compatible `/v1/embeddings` endpoints are also supported
+through `openai-compatible`, which isn't a plugin manifest contract.
 
 Set `memory.search.provider` to switch away from OpenAI.
 

@@ -14,8 +14,8 @@ changes can first ship together in a release that writes a higher version.
 `Unreleased` is reserved for changes absent from both stable and beta tags.
 Use the target release's history when planning an upgrade: the installed
 version's `openclaw update --dry-run` does not reveal the target's migration plan.
-Older builds refuse newer schemas; rollback requires the verified pre-upgrade
-backup and its matching build, not just reinstalling the older package.
+If the older build cannot read the newer schema, rollback requires the verified
+pre-upgrade backup and its matching build. Reinstalling the older package is not enough.
 
 | Version | Change                                                                                                                                                                                                                                                 | Published in        |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
@@ -41,27 +41,29 @@ backup and its matching build, not just reinstalling the older package.
 | 22      | Exact transcript FTS row ownership for session-local deletion and reconciliation ([#153834](https://github.com/openclaw/openclaw/pull/153834))                                                                                                         | `v2026.9.6`         |
 | 23      | Selective transcript compression, binary memory embeddings, and stable memory full-text index identities                                                                                                                                               | `v2026.9.6`         |
 | 24      | Stored session hot facts separated from keyed diff, skills, and system-prompt snapshots                                                                                                                                                                | `v2026.9.7`         |
-| 25      | Session writers validate their own rows; offline import and repair explicitly queue admission work instead of per-write invalidation triggers                                                                                                          | `v2026.10.5`        |
-| 26      | Portable query columns for session maintenance, transcript navigation discriminators, and context-engine outbox state                                                                                                                                  | `v2026.10.10`       |
-| 27      | Explicit context-engine outbox enqueue sequence preserving FIFO through SQLite rebuilds and PostgreSQL generation                                                                                                                                      | `v2026.10.10`       |
-| 28      | Smaller transcript/conversation indexes and primary-key storage for memory origins                                                                                                                                                                     | `v2026.11.5`        |
-| 29      | Retire redundant reaction and unused last-interaction indexes without changing retained rows                                                                                                                                                           | `v2026.11.5`        |
-| 30      | Brotli trajectory payloads with per-row codec markers and logical-byte retention                                                                                                                                                                       | `v2026.11.5`        |
-| 31      | Memory publication advances the index revision once per committed batch instead of once per source or chunk row                                                                                                                                        | `v2026.11.5`        |
-| 32      | Set-based PostgreSQL vector decoding with one TOAST materialization; metadata-only SQLite advance                                                                                                                                                      | `v2026.11.5`        |
-| 33      | Approximate PostgreSQL memory vector search with generated binary sketches and exact cosine reranking; metadata-only SQLite advance                                                                                                                    | `v2026.11.5`        |
-| 34      | Native PostgreSQL index ordering for non-null keys; metadata-only SQLite advance ([#183015](https://github.com/openclaw/openclaw/pull/183015))                                                                                                         | `v2026.11.5`        |
-| 35      | Native PostgreSQL ordering for predicate-proven non-null partial-index keys; metadata-only SQLite advance ([#183443](https://github.com/openclaw/openclaw/pull/183443))                                                                                | `v2026.11.5`        |
-| 36      | Indexed PostgreSQL exact-path memory candidates with unchanged ranking; metadata-only SQLite advance                                                                                                                                                   | `v2026.11.5`        |
-| 37      | Ordered cold transcript archive chunks with a 64 MiB uncompressed bound per file                                                                                                                                                                       | `v2026.11.5`        |
-| 38      | PostgreSQL full-text search splits punctuation-joined tokens like SQLite FTS5 ([#183547](https://github.com/openclaw/openclaw/pull/183547)); metadata-only SQLite advance                                                                              | `v2026.11.5`        |
-| 39      | Retained cold transcript navigation for bounded history reads without restoration                                                                                                                                                                      | `v2026.11.10`       |
-| 40      | Durable session creation receipts bound to the original session incarnation                                                                                                                                                                            | `v2026.11.10`       |
-| 41      | Active transcript byte and dependency facts in an initially empty companion table                                                                                                                                                                      | `v2026.11.10`       |
-| 42      | Opt-in aggregate successful tool usage scores, without transcript backfill                                                                                                                                                                             | `v2026.11.10`       |
-| 43      | Pending-input terminal causes and original-source storage; legacy user Stop and dismissal facts become `user-stop` without changing accepted message bytes                                                                                             | `v2026.12.1`        |
-| 44      | Optional `session_members.access` invitation levels; existing memberships retain null access                                                                                                                                                           | `v2026.12.6-beta.1` |
-| 45      | Private nullable archive occurrence marker on the logical session node; no historical issuance                                                                                                                                                         | `v2026.12.6-beta.1` |
+| 25      | Session writers validate their own rows; offline import and repair explicitly queue admission work instead of per-write invalidation triggers                                                                                                          | `v2026.12.9-beta.1` |
+| 26      | Portable query columns for session maintenance, transcript navigation discriminators, and context-engine outbox state                                                                                                                                  | `v2026.12.9-beta.1` |
+| 27      | Explicit context-engine outbox enqueue sequence preserving FIFO through SQLite rebuilds and PostgreSQL generation                                                                                                                                      | `v2026.12.9-beta.1` |
+| 28      | Smaller transcript/conversation indexes and primary-key storage for memory origins                                                                                                                                                                     | `v2026.12.9-beta.1` |
+| 29      | Retire redundant reaction and unused last-interaction indexes without changing retained rows                                                                                                                                                           | `v2026.12.9-beta.1` |
+| 30      | Brotli trajectory payloads with per-row codec markers and logical-byte retention                                                                                                                                                                       | `v2026.12.9-beta.1` |
+| 31      | Memory publication advances the index revision once per committed batch instead of once per source or chunk row                                                                                                                                        | `v2026.12.9-beta.1` |
+| 32      | Set-based PostgreSQL vector decoding with one TOAST materialization; metadata-only SQLite advance                                                                                                                                                      | `v2026.12.9-beta.1` |
+| 33      | Approximate PostgreSQL memory vector search with generated binary sketches and exact cosine reranking; metadata-only SQLite advance                                                                                                                    | `v2026.12.9-beta.1` |
+| 34      | Native PostgreSQL index ordering for non-null keys; metadata-only SQLite advance ([#183015](https://github.com/openclaw/openclaw/pull/183015))                                                                                                         | `v2026.12.9-beta.1` |
+| 35      | Native PostgreSQL ordering for predicate-proven non-null partial-index keys; metadata-only SQLite advance ([#183443](https://github.com/openclaw/openclaw/pull/183443))                                                                                | `v2026.12.9-beta.1` |
+| 36      | Indexed PostgreSQL exact-path memory candidates with unchanged ranking; metadata-only SQLite advance                                                                                                                                                   | `v2026.12.9-beta.1` |
+| 37      | Ordered cold transcript archive chunks with a 64 MiB uncompressed bound per file                                                                                                                                                                       | `v2026.12.9-beta.1` |
+| 38      | PostgreSQL full-text search splits punctuation-joined tokens like SQLite FTS5 ([#183547](https://github.com/openclaw/openclaw/pull/183547)); metadata-only SQLite advance                                                                              | `v2026.12.9-beta.1` |
+| 39      | Retained cold transcript navigation for bounded history reads without restoration                                                                                                                                                                      | `v2026.12.9-beta.1` |
+| 40      | Durable session creation receipts bound to the original session incarnation                                                                                                                                                                            | `v2026.12.9-beta.1` |
+| 41      | Active transcript byte and dependency facts in an initially empty companion table                                                                                                                                                                      | `v2026.12.9-beta.1` |
+| 42      | Opt-in aggregate successful tool usage scores, without transcript backfill                                                                                                                                                                             | `v2026.12.9-beta.1` |
+| 43      | Pending-input terminal causes and original-source storage; legacy user Stop and dismissal facts become `user-stop` without changing accepted message bytes                                                                                             | `v2026.12.9-beta.1` |
+| 44      | Optional `session_members.access` invitation levels; existing memberships retain null access                                                                                                                                                           | `v2026.12.9-beta.1` |
+| 45      | Private nullable archive occurrence marker on the logical session node; no historical issuance                                                                                                                                                         | `v2026.12.9-beta.1` |
+| 46      | Retain PostgreSQL transcripts that exceed the full-text search vector limit; metadata-only SQLite advance                                                                                                                                              | `v2026.12.9-beta.1` |
+| 47      | Locale-independent PostgreSQL keyword search for transcripts and installed text-search extensions; SQLite advances metadata only                                                                                                                       | `v2026.12.9-beta.1` |
 
 Schema 1 first appeared in `v2026.5.30-beta.1` and was also written by the
 extended-stable `v2026.7.35`. Versions 2, 4, 5–6, and 7 were development-only
@@ -81,6 +83,18 @@ including shared agent registration. Run `openclaw doctor --fix` with OpenClaw
 be verified, follow the explicit agent-restoration instructions it reports, then
 rerun Doctor before upgrading the copy. Schema-8 and later session migrations
 remain supported.
+
+### Agent schema 46
+
+If PostgreSQL cannot fit a message into its full-text search index, OpenClaw now saves
+the whole message. You can read it in chat history, but transcript full-text search won’t
+find it. Other messages remain searchable, even equally large ones whose search entries fit.
+If a note failed to save before the upgrade, send it again; the migration cannot recover it.
+
+The upgrade replaces the PostgreSQL transcript search function without rewriting existing
+rows. SQLite advances only its version metadata. Neither engine raises its reader floor.
+A compatible schema-45 build can reopen the migrated agent store without restoring a
+backup. The store stays at schema 46.
 
 ### Agent schema 45
 
