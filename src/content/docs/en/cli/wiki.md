@@ -12,7 +12,6 @@ Inspect and maintain the `memory-wiki` vault. Provided by the bundled optional `
 
 ```bash
 openclaw plugins enable memory-wiki
-openclaw gateway restart
 ```
 
 Related: [Memory Wiki plugin](/en/plugins/memory-wiki), [Memory Overview](/en/concepts/memory), [CLI: memory](/en/cli/memory)
