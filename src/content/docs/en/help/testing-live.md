@@ -89,4 +89,4 @@ entry points at the page that now holds the content.
 ## Related
 
 - [Testing](/en/help/testing) - unit, integration, QA, and Docker suites
-- [Tests](/en/reference/test) - index of the testing reference, one page per reader job
+- [Tests](https://github.com/openclaw/openclaw/blob/main/contributing/reference/test.md) - index of the testing reference, one page per reader job

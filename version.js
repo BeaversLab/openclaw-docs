@@ -1,7 +1,7 @@
 (function () {
-  var TAG = "v2026.12.15-beta.3";
-  var UPDATED_AT = "2026-12-17";
-  var COMMIT = "549595ba6d2e089cf880d185e10a51cb3e64c987";
+  var TAG = "v2026.12.18-beta.1";
+  var UPDATED_AT = "2026-12-18";
+  var COMMIT = "43a8fc9cfa13087bd444325db8513971c0a969b4";
   var SHORT_COMMIT = COMMIT.slice(0, 7);
   var META_ID = "openclaw-version-meta";
   var STYLE_ID = "openclaw-version-style";

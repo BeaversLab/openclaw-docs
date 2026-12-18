@@ -191,7 +191,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 
 ## Testing + release
 
-- [Testing](/en/reference/test)
+- [Testing](https://github.com/openclaw/openclaw/blob/main/contributing/reference/test.md)
 - [Release policy](/en/reference/RELEASING)
 - [Device models](/en/reference/device-models)
 
