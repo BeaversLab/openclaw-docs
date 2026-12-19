@@ -167,7 +167,7 @@ Cleanup warnings never fail or roll back the successful update. Manual
 `openclaw update cleanup` remains available for inspection and retry; see
 [recovery retirement](/en/cli/update/repair-and-recovery#update-cleanup).
 
-Compatible Node 24.16.0+ on 24.x and 26.1.0+ remain accepted. If the updater or selected service Node is below the recommended security patches (24.22.1/26.12.1), update prints a prominent warning and continues; this recommendation alone does not reject the update. SQLite capability and target-package compatibility checks still apply. Run `openclaw security audit` to review the local Node security-patch warning.
+Compatible Node 24.16.0+ on 24.x and 26.1.0+ remain accepted. If the updater or selected service Node is below the recommended security patches (24.24.0/26.15.1), update prints a prominent warning and continues; this recommendation alone does not reject the update. SQLite capability and target-package compatibility checks still apply. Run `openclaw security audit` to review the local Node security-patch warning.
 
 ## Usage
 
@@ -201,8 +201,8 @@ maintenance instead reports `gateway-maintenance-busy` with wait or stop guidanc
 Neither diagnostic includes the recorded holder's private details.
 For supported package targets, the candidate makes that
 decision after private staging; see [Candidate-owned admission](#candidate-owned-admission).
-The local diagnostic identifies invalid fields and recommends
-`openclaw doctor --fix`, followed by correcting any remaining errors. A dry run
+The local diagnostic identifies invalid fields, names unrecognized keys (failure
+reports still redact private key names), and recommends `openclaw doctor --fix`, followed by correcting any remaining errors. A dry run
 keeps this guidance in its JSON `notes` without changing the configuration, even
 when the authored file cannot be parsed. In that case, preview leaves the database
 engine unresolved instead of assuming a backend; actual updates still refuse admission.

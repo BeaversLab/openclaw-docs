@@ -176,7 +176,7 @@ Gateway, retry the update, or bypass safety checks. See
 ### Original state captures
 
 At a fresh direct CLI update's first state change, the installed updater attempts to
-retain the original config, its includes, local databases, and declared plugin
+retain the original config, its includes, local databases, their agent trajectory directories, and declared plugin
 migration resources. For a real update that point is activation, or a handoff of the
 update to the running Gateway. An already-current core copies only when it repairs
 something: before a legacy config repair, before writing a changed update channel,
@@ -199,7 +199,7 @@ behavior. Standalone `doctor --fix` preserves a separate pre-repair copy; that
 copy does not replace an earlier update's originals. Before allocating another
 standalone copy, Doctor can reuse its newest sealed standalone capture after
 verifying every retained file and comparing the complete current config/includes,
-database ownership and discovery, declared plugin resources, directory contents,
+database ownership and discovery, file-backed trajectories, declared plugin resources, directory contents,
 links, missing paths, permissions, and file digests. It first compares the recorded
 kinds, permissions and sizes with the current files, then every SQLite page after the
 first with the retained image (except FULL auto-vacuum databases, whose image may differ
@@ -1453,19 +1453,20 @@ same volume a new device number. When the recorded device differs, cleanup accep
 the original stored beside the destination, or its interrupted `.cleanup-*` claim,
 as proof of a remount: it must be on the destination's current device with its
 recorded inode, modification time, and size, and the destination must keep its
-recorded inode. Cleanup then restamps the device in the existing manifest without
-recording a new fingerprint, so destinations written since the migration still
-qualify. A destination with a different inode always keeps its originals. Without
-remount proof, for example when the original is on another device, cleanup needs
-independent content evidence: it can re-verify a closed destination against a
+recorded inode. Cleanup then restamps the device without recording a new
+fingerprint, so destinations written since the migration still qualify. A
+destination with a different inode always keeps its originals; for historical
+originals with no update-run owner, the preview reports `protected` /
+`destination-replaced`. Without remount proof, cleanup needs independent content
+evidence: it can re-verify a closed destination against a
 producer-verified full original or an earlier verified destination fingerprint.
 That check restamps the device and records an optional `databaseIdentity.sha256`
 fingerprint. Older manifests remain readable. Scoped backups and destinations with
 data-bearing WAL or rollback journals cannot supply this full-image proof.
 If the contents differ or proof is unavailable, cleanup retains the originals
 with `destination-verification-failed` and names the device change. Run
-`openclaw doctor --fix` to check current state; Doctor does not automatically
-re-certify an old backup's destination identity. Preserve those originals for
+`openclaw doctor --fix` to check current state; Doctor does not re-certify an
+old backup's destination identity. Keep those originals for
 manual verification. If cleanup reports `Recovery destination
 database changed; preview cleanup again.`, stop those readers, preview again,
 and retry. Manual cleanup requires exclusive offline state ownership and never stops

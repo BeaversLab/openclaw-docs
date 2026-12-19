@@ -95,6 +95,7 @@ These repository plugins serve realtime transcription, and availability on your 
 | ------------ | ------------------------------------------- | ------------------------------------------------------------- |
 | `deepgram`   | [deepgram](/en/plugins/reference/deepgram)     | Included in OpenClaw                                          |
 | `elevenlabs` | [elevenlabs](/en/plugins/reference/elevenlabs) | Included in OpenClaw                                          |
+| `google`     | [google](/en/plugins/reference/google)         | Included in OpenClaw                                          |
 | `mistral`    | [mistral](/en/plugins/reference/mistral)       | [Install separately](/en/plugins/reference/mistral#distribution) |
 | `openai`     | [openai](/en/plugins/reference/openai)         | Included in OpenClaw                                          |
 | `xai`        | [xai](/en/plugins/reference/xai)               | Included in OpenClaw                                          |

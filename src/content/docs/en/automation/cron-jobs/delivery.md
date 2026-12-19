@@ -146,6 +146,12 @@ When an agent creates an isolated reminder from an active chat, OpenClaw stores 
 
 Implicit announce delivery uses configured channel allowlists to validate and reroute stale targets. DM pairing-store approvals are not fallback automation recipients; set `delivery.to` or configure the channel `allowFrom` entry when a scheduled job should proactively send to a DM.
 
+An inferred bare channel ID, alias, or target prefix is not a destination, even
+when a directory entry has the same name. This also applies to a saved `last`
+route whose recipient is exactly that namespace. Set `delivery.channel`
+explicitly or qualify `delivery.to`; this denial does not fall back to the first
+allowlisted recipient. Other native recipients keep the existing policy fallback.
+
 ### Default destinations
 
 Set `cron.delivery` to send every announce job that names no route of its own to one place, `cron.agents.<agentId>.delivery` to give one agent's jobs their own place, and `cron.creators.<profileId>.delivery` to give the jobs one person created their own place. For example, to send results to topic 1 of a Telegram forum unless a job says otherwise:
@@ -233,7 +239,7 @@ When delivery was requested, an execution-failure alert in chat also says whethe
 
 When a permission check refuses the run, the alert names the refusal as its cause, with the refusal's reason and next step. An alert's "times in a row" count covers only consecutive failures with the same cause; a different failure starts a new count. The `failureAlert.after` threshold still counts every consecutive failure.
 
-A timed one-shot job that ends after a permanent failure or exhausted retries notifies on that final failure without waiting for the consecutive-failure threshold or the cooldown. A watcher-fired `on-exit` job ends on any execution error, including a transient one: retrying would rerun the watched command. Eligible owned jobs receive a repair request in their owner conversation; other jobs use the enabled failure-alert route. Operator cancellations and runs retired by a Gateway restart send no repair or alert. Removing a job also stops its pending or running repair notice. Editing the job does not stop the notice.
+A timed one-shot job that ends after a permanent failure or exhausted retries notifies on that final failure without waiting for the consecutive-failure threshold or the cooldown. A watcher-fired `on-exit` job ends on any execution error, including a transient one: retrying would rerun the watched command. Eligible owned jobs receive a repair request in their owner conversation; other jobs use the enabled failure-alert route. Operator cancellations and runs retired by a Gateway restart normally send no repair or alert. Runs reporting possible changes can trigger a warning under the configured failure-alert policy. Removing a job also stops its pending or running repair notice. Editing the job does not stop the notice.
 
 Repeated failures with the same cause form one incident and do not send repeated alerts, even after the cooldown expires or the Gateway restarts. A changed cause or destination can send a new alert after the cooldown. A successful run clears the incident and its cooldown without sending a notification, so the next failure can alert again; the recovery stays visible in automation history. Skipped runs and unknown delivery outcomes do not establish recovery. A successful quiet trigger check can recover a trigger failure, but cannot establish that a previously failed payload has recovered.
 
@@ -276,6 +282,8 @@ For billing failures, chat notices ask the provider account owner to check billi
 Repair is on by default for owned automations with inherited failure destinations: the first failure notice of a failure streak goes to the conversation that created the job instead of to chat, so its agent can fix the job before you see an error. If that turn cannot start, or fails before it replies (for example, the conversation's models are out of quota too), the normal alert is sent instead. A job with `failureAlert: false` gets neither.
 
 An explicitly selected job-level failure destination bypasses repair: setting `channel`, `to`, or `accountId` in `job.failureAlert` or `job.delivery.failureDestination` sends the alert directly to the resolved failure route, even when the job has an owner conversation. No separate repair opt-out key is needed. Destinations inherited from the primary announce route or global `cron.failureAlert` keep repair-first behavior. Overrides that only tune `after`, `cooldownMs`, or `includeSkipped`, or only select `mode`, do not bypass repair. Explicit destinations still honor alert opt-outs, thresholds, cooldowns, quick-retry holds, and incident deduplication. Terminal one-shot failures still bypass the threshold as described above.
+
+If an agent reports possible changes before failing, the occurrence is not retried. When the failure-alert policy sends a notification, it is a plain warning without a repair turn. Check what changed before running it again. If direct posting fails or there is no exact session, the warning remains available as a system notice without starting an agent turn. A stale conversation target still refuses delivery.
 
 When an eligible job created from a conversation (it has an owner session) fails and the inherited alert would go to chat (`announce` mode), OpenClaw sends a repair request to that owner conversation instead of the alert. The request names the job and includes its definition (schedule, session target, trigger, and payload), the last run's start time, and the last error; the name, definition, and error are marked as untrusted data. Command jobs and on-exit or stream schedules are operator-only and alert as before.
 

@@ -497,12 +497,7 @@ Gateway restart. The completed run still retains its history.
 
 ## Authoring recurring jobs
 
-Choose the payload first. If a machine can tell whether anything changed (an HTTP
-status, a file, a command's output, a count), gate the job with a condition trigger
-and spend a model turn only when it fires. If every step is mechanical, use a
-[script payload](#script-payloads). Use a plain `agentTurn` only for work that needs
-judgment on every run, such as a summary or triage. The `automations` tool states
-this rule first and shows a trigger as its worked example.
+If the agent should run on schedule, omit `trigger` even when some runs should stay quiet. Use a condition trigger only when a separate read-only check can skip the run. For entirely mechanical work, use a [script payload](#script-payloads).
 
 A recurring job re-runs the same instructions on every fire, so anything the model
 works out from scratch costs the same time and tokens each run. Keep the model for
@@ -574,7 +569,7 @@ With `announce`, agent, command, and script results belong to the chat or topic 
 
   </Accordion>
   <Accordion title="What 'fresh session' means for isolated jobs">
-    A new transcript/session id per run. OpenClaw carries safe preferences (thinking/fast/verbose settings, labels, display names, sidebar placement, custom categories, icons and colors, dashboard face and presentation, the session's cross-session communication limits, explicit user-selected model/auth overrides), but does not inherit ambient conversation context from an older automation session row: channel/group routing, reply send or queue policy, elevation, origin, or ACP runtime binding. Use `current` or `session:<id>` when a recurring job should deliberately build on the same conversation context.
+    Each run gets a new transcript and session id. A detached run interrupted by a graceful restart can resume its recorded session once; if unavailable, it does not start over. OpenClaw carries safe preferences (thinking/fast/verbose settings, labels, display names, sidebar placement, custom categories, icons and colors, dashboard face and presentation, the session's cross-session communication limits, explicit user-selected model/auth overrides), but does not inherit ambient conversation context from an older automation session row: channel/group routing, reply send or queue policy, elevation, origin, or ACP runtime binding. Use `current` or `session:<id>` when a recurring job should deliberately build on the same conversation context.
 
     Messages sent to the job's `cron:<jobId>` session, for example with `sessions_send`, address its latest run. A message still queued when that run ends can fail, and the next run reassigns the key, so later runs start without it. Put information that later runs need in the job payload or [scratch](#job-scratch-and-quiet-results).
 

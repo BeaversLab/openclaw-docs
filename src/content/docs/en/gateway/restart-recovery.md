@@ -27,6 +27,11 @@ that exact original child run. It checks the requester's current access before
 resuming. Runs without a recoverable source record a visible refusal and require
 a new message.
 
+A command turn (`openclaw agent --deliver`) whose final reply was already handed
+to delivery before shutdown is not resumed. Startup records it as
+`reply-completed` and settles the session as finished, with no interruption note
+on the next turn; the delivery queue still owns any reply that was not yet sent.
+
 If the Gateway stops while an agent is processing a subagent result, the agent
 can continue from the result already saved in its chat history.
 
@@ -40,7 +45,8 @@ the Gateway processes their restart markers and attempts to restore retained
 queued inputs. A resumed outcome means the continuation input was accepted. A
 parked outcome identifies a surviving yield wake. Skipped outcomes distinguish
 a completed run, a superseded marker, and an interrupted run outside the legacy
-recovery rules.
+recovery rules. In each session store, the Gateway settles markers that can be
+resolved from saved session metadata before reviewing individual conversations.
 
 If the session store read fails during startup recovery, the Gateway retries
 with a short backoff. If it still cannot read the store, it logs the failure

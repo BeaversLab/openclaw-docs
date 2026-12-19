@@ -142,8 +142,10 @@ they do not require replacing the earlier system prompt.
 CLI continuations retain the conversation's recorded presentation capabilities,
 including Control UI formatting, without borrowing its delivery route or authority.
 This holds for every turn source: `sessions_send` turns and subagent completions
-run on the internal channel, yet their system prompt still describes the
-session's own conversation, and the turn's routing arrives in its runtime context.
+run on the internal channel, and exec completions keep their producer's route, yet
+their system prompt still describes the session's own recorded conversation, including
+its group activation and reply visibility. The turn's routing arrives in its runtime
+context and still decides delivery.
 Scheduled turns inside an existing conversation retain its full automations
 definition; job-scoped execution still rejects actions outside the current job.
 The automations definition depends only on config and session facts:
@@ -814,7 +816,7 @@ For `openrouter/anthropic/*` model refs, including `openrouter/~anthropic/*-late
 
 For `openrouter/google/gemini*` refs (including `~google/` aliases and `:variant` suffixes), both builders mark the complete system/developer message with one `cache_control: { type: "ephemeral" }` breakpoint. OpenClaw moves only producer-delimited Runtime facts to the first eligible user turn; other instructions keep their system authority. If no user carrier is emitted, the Runtime facts stay in the system message. [OpenRouter caches Gemini's whole `systemInstruction`](https://openrouter.ai/docs/guides/best-practices/prompt-caching), so marking a stable block inside a message would not isolate a dynamic tail. Tools and history receive no marker. The same verified-route restriction applies; direct Google routes are unchanged. `"none"` disables markers; `"short"` and `"long"` use the provider's default cache window without a TTL override. Gemini's model-specific minimum cacheable size still applies.
 
-`contextPruning.mode: "cache-ttl"` is allowed for `openrouter/anthropic/*`, `openrouter/deepseek/*`, `openrouter/moonshot/*`, `openrouter/moonshotai/*`, `openrouter/x-ai/*`, `openrouter/zai/*`, `openrouter/google/gemini-2.5*`, and `openrouter/google/gemini-3*` model refs. Older Gemini models and other `google/*` models (for example Gemma) remain excluded from cache-TTL pruning eligibility.
+`contextPruning.mode: "cache-ttl"` is allowed for `openrouter/anthropic/*`, `openrouter/deepseek/*`, `openrouter/moonshot/*`, `openrouter/moonshotai/*`, `openrouter/x-ai/*`, `openrouter/zai/*`, and `openrouter/google/gemini-*` model refs from Gemini 2.5 on, including Gemini 4 and Gemini Helium. Gemini 1.x and 2.0 models and other `google/*` models (for example Gemma) remain excluded from cache-TTL pruning eligibility.
 
 Source: `extensions/openrouter/index.ts` (`OPENROUTER_CACHE_TTL_MODEL_FAMILY`).
 
