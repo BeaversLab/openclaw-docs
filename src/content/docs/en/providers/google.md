@@ -213,7 +213,7 @@ The catalog lists $1.50 input, $7.50 output, and $0.075 cached input per million
 
 Helium supports `minimal`, `low`, `medium`, `high` (Google's default), and `xhigh`.
 `off` sends `minimal`. Interactions sends `xhigh` directly; GenerateContent and
-Vertex AI send `high` for `xhigh`.
+Vertex AI send `XHIGH` for Gemini thinking-level rows with `thinkingLevelMap: { xhigh: "xhigh" }`, including Helium.
 
 <a id="gemini-4-hydrogen"></a>
 
@@ -222,7 +222,7 @@ Vertex AI send `high` for `xhigh`.
 `google/gemini-4-hydrogen` has a 1,048,576-token context window shared by input
 and output, and up to 65,536 output tokens by default. Google accepts text,
 image, video, audio, and PDF input. Thinking levels are low, medium, and high;
-xhigh currently sends high. It supports implicit context caching only.
+The bundled row sends `xhigh` as `high` unless you opt in with `thinkingLevelMap: { xhigh: "xhigh" }`. It supports implicit context caching only.
 The catalog prices it at Google's paid-tier rates per million tokens: $1.50 input,
 $7.50 output (thinking tokens included), and $0.075 cached input. See
 [Google's model documentation](https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen)
@@ -343,10 +343,21 @@ OpenClaw maps these models and `gemini-*-latest` alias reasoning controls to
 `thinkingLevel` so default/low-latency runs do not send disabled
 `thinkingBudget` values.
 
-`/think adaptive` keeps Google's dynamic thinking semantics instead of choosing
-a fixed OpenClaw level. Gemini 3, Gemini 4, and Gemini Helium omit a fixed `thinkingLevel` so
-Google can choose the level; Gemini 2.5 sends Google's dynamic sentinel
-`thinkingBudget: -1`.
+`/think adaptive` is supported only on Gemini 2.5 (`thinkingBudget: -1`).
+Gemini 3, Gemini 4, Gemini Helium, and Gemma 4 use discrete `thinkingLevel`
+values and do not offer `adaptive`; `openclaw doctor --fix`
+and upgrade/startup migrations rewrite saved `adaptive` settings for those
+models to the fixed level they previously ran (`high` on the official AI
+Studio Interactions route, or Google's server default on Vertex, Gemini CLI,
+and explicit `google-generative-ai` routes: `high` for Neon, Hydrogen,
+Helium, Gemini 3 Pro/Flash previews, `gemini-pro-latest`/`gemini-flash-latest`,
+and Gemma 4; `minimal` for Gemini 3.1/3.5 Flash-Lite and
+`gemini-flash-lite-latest`; `medium` for Carbon, Argon, and Gemini 3.5-3.8
+Flash) while keeping `adaptive` intact for Gemini 2.5 and non-Google models.
+
+Gemini Hydrogen and Helium default to `high` across `google`, `google-vertex`,
+and `google-gemini-cli`. Gemini Neon, Carbon, and Gemini 3 default to `medium`.
+Use `/think medium` or `/think low` to reduce reasoning effort.
 
 Gemini 4 Carbon supports `low`, `medium`, and `high`. OpenClaw maps `minimal` and
 `off` to `low`, because thinking cannot be fully disabled on this model.

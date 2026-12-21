@@ -89,7 +89,7 @@ retain the failing phase when a lease error wraps the original failure.
 Accelerated clones can start prompt preparation once their files are complete,
 while Git index preparation finishes behind the same workspace-tool gate.
 
-Repositories with setup scripts, included files, unsupported checkout transforms,
+Repositories with authorized setup scripts, included files, unsupported checkout transforms,
 or project configuration whose required files are not yet available finish preparation before
 the first turn starts. Active bootstrap hooks, including `bootstrap-extra-files`,
 also retain complete preparation so configured instructions remain available.
@@ -509,7 +509,7 @@ OpenClaw keeps one source template per repository, destination root, and checkou
 
 Sandboxed source-only sessions also reuse templates. Template creation, validation, and index refresh use the same isolated Git configuration as ordinary source-only materialization, so repository filters never run on the host. Ordinary and source-only checkouts have separate template and prepared-checkout slots per repository and destination root. Alternating between them preserves both templates while their content identities still prevent reuse across checkout policies.
 
-The Gateway keeps one prepared checkout per active repository, destination root, and checkout mode. After a successful accelerated creation, the existing maintenance owner refills that slot asynchronously and serially, subject to normal disk admission. A matching ready slot is consumed once by moving its files and transferring its prepared index into the request's normal Git registration. The request validates only the independent slot it will consume; unused source-template validation stays with refill or a pool miss. It does not clone the template again. Empty, unfinished, modified, or stale slots use the normal checkout path; a changed commit, template generation, or checkout policy cannot reuse the old slot. Setup scripts and included files still run through normal per-request preparation. Hourly cleanup releases slots idle for an hour, and interrupted preparation uses the existing template recovery path. No additional configuration is needed.
+The Gateway keeps one prepared checkout per active repository, destination root, and checkout mode. After a successful accelerated creation, the existing maintenance owner refills that slot asynchronously and serially, subject to normal disk admission. A matching ready slot is consumed once by moving its files and transferring its prepared index into the request's normal Git registration. The request validates only the independent slot it will consume; unused source-template validation stays with refill or a pool miss. It does not clone the template again. Empty, unfinished, modified, or stale slots use the normal checkout path; a changed commit, template generation, or checkout policy cannot reuse the old slot. Authorized setup scripts and included files still run through normal per-request preparation. Hourly cleanup releases slots idle for an hour, and interrupted preparation uses the existing template recovery path. No additional configuration is needed.
 
 Preparation logs include `templateDetails` with the backend, selection or failure reason, clone-byte estimate, and an error code when available. Reasons distinguish disabled acceleration, empty or profiled checkouts, native probing, ACL rejection, checkout policy, missing or stale templates, template creation, and disk admission.
 
@@ -554,7 +554,7 @@ New checkouts with no file data, including empty session workspaces, use normal 
 
 If template cleanup cannot acquire its template lease or read its cache, OpenClaw logs a warning and continues ordinary worktree and snapshot cleanup. A later cleanup pass retries template retirement.
 
-Shared worktree templates contain checked-out source only. `.worktreeinclude` provisioning and `.openclaw/worktree-setup.sh` still run separately for each new worktree, under their existing permissions. Private sandbox dependency templates follow the separate preparation contract above; they never copy ignored files from the host repository. Copy-on-write snapshots share storage until files change; their actual savings depend on the repository and subsequent writes.
+Shared worktree templates contain checked-out source only. Each worktree applies `.worktreeinclude`. `.openclaw/worktree-setup.sh` runs only when authorized. Private sandbox dependency templates follow the separate preparation contract above; they never copy ignored files from the host repository. Copy-on-write snapshots share storage until files change; their actual savings depend on the repository and subsequent writes.
 
 The first accelerated worktree includes the cost of preparing a template through Git. Later APFS worktrees clone the whole directory in one native operation. OpenClaw reads shared data-stream identities in bounded native batches before updating Git's cached file metadata, avoiding a content reread for proven unchanged files. Git metadata preparation counts toward the timestamp-safety delay, so finishing it after the clone's timestamp boundary does not add another wait. Git still validates the resulting index and detects subsequent edits; unsupported index formats and unverified files receive ordinary Git validation.
 
@@ -672,9 +672,52 @@ Creation and restoration enforce the [count and eviction policy](#capacity-and-e
 
 Before allocating a checkout, OpenClaw checks its destination, Git metadata, source checkout, and state volumes. It keeps a fixed 4 GiB operational reserve on each volume, plus twice the estimated Git checkout and provisioned-file size. A validated reusable source template replaces the full Git checkout allowance with an estimate for clone metadata and Git index writes. Btrfs snapshots share directory metadata; APFS, XFS, and ReFS clones budget metadata per tracked entry, with the ReFS volume allocation size included. Cold templates and every native Git fallback require the full checkout allowance again immediately before allocation. Provisioned files retain their separate full-copy allowance. An executable setup script requires additional room equal to the larger of 4 GiB or the full estimated Git checkout size plus the provisioned-file size; ignored files that exist only in the source checkout do not count. Space is checked again before provisioning/setup and after setup. An unavailable capacity reading stops allocation with an actionable error.
 
-For partial clones, OpenClaw inventories missing objects before estimating checkout size and fetches them from the clone's promisor remote in one batch. Default-base creations share that preparation by captured commit while the Git worker remains active, including across later creation groups, before advancing local main. Explicit refs without shared preparation recheck object availability. If the selected ref moves before worktree registration, the registered commit gets its own preparation. The batch requests only the missing objects without treating shared commits as proof that their contents are available locally. Hydration uses no-op negotiation rather than forced refetch, so a batch completed by another preparation can return without downloading it again. Partially satisfied batches may still transfer some already-present objects. Neither size inventory nor checkout can trigger per-object lazy fetches. A failed prefetch logs the missing-object count and stops preparation. Allocation fetches skip Git auto-maintenance; the Git maintenance owner repairs pack lookup and consolidates small packs before running threshold-gated commit-graph and loose-object packing tasks hourly per shared repository with live managed worktrees or retained snapshots. The Gateway checks independently every five minutes, so a cleanup sweep paused for storage pressure or paced checkout removal cannot block repository maintenance. Between hourly passes, a group of at least 512 eligible small promisor or ordinary packs triggers bounded consolidation. A small pack uses at most 256 KiB of the memory estimate defined below. If the retirement budget leaves duplicate inputs, the next five-minute check continues that work even below the backlog threshold. This check does not require an idle Gateway or repeat commit-graph and loose-object work. `openclaw worktrees gc` also uses this owner. Archive-triggered cleanup still removes eligible checkouts and orphans immediately; it does not repeat repository housekeeping within that hour. Newly registered repositories are maintained on their first cleanup pass, and `--retry-deferred` bypasses the hourly limit. Removing an individual checkout never rebuilds the shared pack index or consolidates packs. These tasks preserve unique objects and worktree reflogs; cleanup does not run full Git GC or expire reflog history. A Git pack crash or memory refusal retains the input packs and defers that repository for 15 minutes. The next automatic pass tries a smaller fold. Job results in `openclaw worktrees gc --job <id> --json` show the reason and the earliest retry time. Other pack failures suspend maintenance for that repository for the service lifetime. A later commit-graph or loose-object task failure suspends only those tasks; bounded pack consolidation continues on subsequent hourly maintenance passes. After repairing the repository, run `openclaw worktrees gc --retry-deferred` or restart the Gateway to retry. Other repositories and worktree cleanup continue. New managed clones use blob filtering to avoid downloading every historical file version. Full clones remain supported when checkout and restore must work without fetching missing remote contents. If objects are missing without a promisor remote, fetch or repair the clone before retrying. A Git timeout reports its budget and suggests checking remote reachability, repository locks, and partial-clone behavior.
+For partial clones, OpenClaw inventories missing objects before estimating checkout size and fetches them from the clone's promisor remote in one batch. Default-base creations share that preparation by captured commit while the Git worker remains active, including across later creation groups, before advancing local main. Explicit refs without shared preparation recheck object availability. If the selected ref moves before worktree registration, the registered commit gets its own preparation. The batch requests only the missing objects without treating shared commits as proof that their contents are available locally. Hydration uses no-op negotiation rather than forced refetch, so a batch completed by another preparation can return without downloading it again. Partially satisfied batches may still transfer some already-present objects. Neither size inventory nor checkout can trigger per-object lazy fetches. A failed prefetch logs the missing-object count and stops preparation. Allocation fetches skip Git auto-maintenance; the Git maintenance owner repairs pack lookup and consolidates small packs before running threshold-gated commit-graph and loose-object packing tasks hourly per shared repository with live managed worktrees or retained snapshots. The Gateway checks independently every five minutes, so a cleanup sweep paused for storage pressure or paced checkout removal cannot block repository maintenance. Between hourly passes, a group of at least 512 eligible small promisor or ordinary packs triggers bounded consolidation. A small pack uses at most 256 KiB of the memory estimate defined below. If the retirement budget leaves duplicate inputs, the next five-minute check continues that work even below the backlog threshold. This check does not require an idle Gateway or repeat commit-graph and loose-object work. `openclaw worktrees gc` also uses this owner. Archive-triggered cleanup still removes eligible checkouts and orphans immediately; it does not repeat repository housekeeping within that hour. Newly registered repositories get maintenance on their first eligible cleanup pass, and `--retry-deferred` bypasses the hourly limit. Removing an individual checkout never rebuilds the shared pack index or consolidates packs. These tasks preserve unique objects and worktree reflogs; cleanup does not run full Git GC or expire reflog history. A Git pack crash or memory refusal retains the input packs and defers that repository for 15 minutes. The next automatic pass tries a smaller fold. Job results in `openclaw worktrees gc --job <id> --json` show the reason and the earliest retry time. Other pack failures suspend maintenance for that repository for the service lifetime. A later commit-graph or loose-object task failure suspends only those tasks; bounded pack consolidation continues on subsequent hourly maintenance passes. After repairing the repository, run `openclaw worktrees gc --retry-deferred` or restart the Gateway to retry. Other repositories and worktree cleanup continue. New managed clones use blob filtering to avoid downloading every historical file version. Full clones remain supported when checkout and restore must work without fetching missing remote contents. If objects are missing without a promisor remote, recover them from a trusted source. A Git timeout reports its budget and suggests checking remote reachability, repository locks, and partial-clone behavior.
 
-Optional background work skips source repositories that a sandbox can write: Git maintenance from the five-minute check, the hourly sweep and archive-triggered cleanup (pack consolidation, object repair, commit-graph and loose-object tasks), orphan managed-branch discovery and its branch cleanup in those passes, prepared-checkout refills, idle default-branch discovery, and idle sandbox dependency-template preparation. For Docker and Podman sandboxes, a repository counts as writable when it is inside an agent workspace mounted with sandbox `workspaceAccess: "rw"`, inside a generated sandbox workspace used with `workspaceAccess: "none"` (the whole sandbox workspace root with `scope: "shared"`), or inside a writable sandbox bind mount. When the Docker sandbox browser is enabled and its tool is allowed, its own mounts (including `browser.binds`, which replace the shell binds for the browser) count the same way. A repository whose Git metadata lives elsewhere, such as one created with `--separate-git-dir`, also counts as writable when a sandbox can write that metadata directory. Read-only workspace mounts do not count, and neither do paths under a read-only mount configured inside a writable one, such as a read-only sandbox bind or protected skill folders, unless another writable mount exposes them. This check uses only the OpenClaw config and makes no Docker calls. When the Gateway itself runs in a container, a read-only Gateway bind nested under a configured writable workspace is not part of that config: sandboxes still receive it read-only, but repositories under it count as writable and miss this optional background work. In a containerized Gateway, explicit `docker.binds` sources are Docker host paths that cannot be matched to Gateway paths from config. Podman binds use the Gateway's own paths and are compared directly. If an agent with an active Docker-backend sandbox has a writable explicit bind that the sandbox actually sees, this optional work is skipped for every repository, with a separate reason in the cleanup result. Read-only or masked explicit binds do not cause this. Requested `openclaw worktrees gc`, worktree lifecycle cleanup and recovery are unchanged. Each agent's effective sandbox settings are checked, so a repository shared with any such agent is skipped. Agents whose sandbox mode is `off`, and remote backends such as SSH that work on an uploaded copy, do not count. Skipped repositories appear as deferred `git-maintenance` items in the job result. When the owner of a generated workspace cannot be determined from config, such as session-scoped workspaces under a shared `workspaceRoot`, the repository is treated as writable and skipped. Worktree lifecycle cleanup still runs and may run Git in the source: automatic removal of idle and archived worktrees, and retirement of recovery snapshots after the 30-day retention period. When every registered record for a repository is retiring, the pass still finds and deletes its unowned managed branches first, because no record remains to find them later. Other repositories, read-only and unsandboxed workspaces, and user-requested operations are unchanged. When no cleanup job is queued or running, `openclaw worktrees gc` starts a requested job that still maintains a skipped repository; while an automatic job is queued or running, the command returns that job instead. Skipping refills does not discard an existing prepared checkout. If none matches, creation uses the normal checkout path. Changing the sandbox config so a repository is no longer writable resumes idle default-branch discovery on the next idle pass. A skipped refill is not retried; the next successful accelerated creation requests a new one.
+OpenClaw checks each source repository before running Git maintenance on the host.
+If a sandbox can write the repository or its Git metadata, or OpenClaw can't
+determine that access, the cleanup receipt lists a deferred `git-maintenance`
+issue with the repository and reason. Cleanup continues, and eligible repositories
+still get maintenance. The same check applies to scheduled and archive-triggered
+runs, `openclaw worktrees gc`, and `--retry-deferred`. Retry checks current access
+again before pack consolidation, object repair, commit-graph updates, or
+loose-object packing. If a cleanup job is queued or running, the command returns
+that job. Use `openclaw worktrees gc --job <id> --json` to check its result.
+
+OpenClaw checks each agent's configured mounts without calling Docker. It counts
+a repository as writable if any local Docker or Podman sandbox can write its
+files or Git metadata, including a separate Git directory (`--separate-git-dir`).
+
+- Writable locations include agent workspaces with `workspaceAccess: "rw"`,
+  generated sandbox workspaces with `workspaceAccess: "none"` (the entire
+  workspace root for shared scope), and writable bind mounts. If agents share
+  a workspace root and OpenClaw can't identify a generated workspace's owner,
+  it assumes writable access.
+- A role can require a sandbox even with `mode: "off"`. Its custom binds still
+  count. The required sandbox gets at most read-only access to the agent workspace
+  through the workspace mount. Remote backends such as SSH work on an uploaded copy.
+- An enabled, allowed Docker sandbox browser contributes its own mounts.
+  `browser.binds` replaces shell binds for that browser.
+- A nested read-only mount, including a protected skills folder, takes precedence
+  within a writable mount. Another writable mount can still expose the same files.
+- When the Gateway runs in a container, OpenClaw can't map explicit Docker host
+  binds to Gateway paths. A visible writable Docker bind defers maintenance for
+  every repository. Read-only or masked binds don't. Podman uses Gateway paths
+  directly. Nested read-only mounts inherited from the Gateway stay read-only
+  in the sandbox, but OpenClaw can't see them in the sandbox configuration and
+  counts the enclosing writable mount.
+
+Writable sources also skip automatic orphan branch discovery and cleanup,
+prepared-checkout refills, idle default-branch discovery, and idle sandbox
+dependency-template preparation. Cleanup can still use Git to remove idle and
+archived worktrees and retire recovery snapshots after 30 days. When all
+records for a repository retire, cleanup checks for unowned managed branches
+first, while it can still find them.
+
+Skipping refills does not discard an existing prepared checkout. If none matches,
+creation uses the normal checkout path. If the sandbox can no longer write the
+repository, idle default-branch discovery resumes on the next idle pass. A skipped
+refill is not retried. The next successful accelerated creation requests a new one.
 
 Repos under the checkout's disposable `.openclaw/tmp` directory are excluded from scheduled Git maintenance. Empty pack directories skip pack mutation admission; threshold-gated commit-graph and loose-object maintenance still runs. Packs arriving after that inventory are handled by the next maintenance pass.
 
@@ -781,7 +824,13 @@ provisioned-file capture.
 
 Git source materialization leaves submodules unpopulated, matching native worktree creation even when `submodule.recurse` is enabled. A repository setup script can initialize the submodules it needs.
 
-If `.openclaw/worktree-setup.sh` exists in the source repository and is executable, OpenClaw runs it with the new worktree as its current directory. The script receives:
+Directly connected administrators (`operator.admin`) can request host setup for trusted repositories with `openclaw gateway call sessions.create --admin --params '{"worktree":true}'` or `worktree: true` via `@openclaw/gateway-client`. Selecting a project or `projectGitUrl` alone skips setup, as do sandboxed sessions and required cloud profiles.
+
+OpenClaw rechecks permission before setup. Only the original request can resume setup after restart for that session and repository. Later messages can retry checkout only.
+
+Check `sessions.create` warnings. If verification fails, OpenClaw skips setup but keeps your worktree. Check the repository and Git origin before retrying. While verification is pending, confirm setup before use. Only the requester receives later warnings. Disconnects or restarts can prevent delivery.
+
+When allowed, OpenClaw runs the source repository’s executable `.openclaw/worktree-setup.sh` in the new worktree with these variables.
 
 ```text
 OPENCLAW_SOURCE_TREE_PATH=<source checkout>
@@ -793,6 +842,10 @@ A nonzero exit aborts creation and removes the new worktree and branch. This is 
 Setup failures report the exit code or termination signal, or an actual timeout after 120 seconds, with a bounded excerpt of recent output rather than the full setup log. If setup times out, inspect `.openclaw/worktree-setup.sh` and its dependencies for slow downloads, unavailable services, or commands waiting for interactive input.
 
 ## Session worktrees
+
+Visible and hidden `sessions_spawn` children skip host setup.
+
+Control UI chats skip [host setup](#run-repository-setup) for selected, remembered and automatic worktrees. Project moves and suggested tasks also skip it. **Start in Terminal** can run it for administrators via `worktrees.create`.
 
 Native `sessions_spawn` children can use a managed worktree while remaining hidden:
 
@@ -811,7 +864,7 @@ Native `sessions_spawn` children can use a managed worktree while remaining hidd
 }
 ```
 
-Hidden children use the same session worktree preparation and persisted binding as visible sessions. Acceptance does not wait for checkout and setup; the first agent turn waits until the managed workspace is ready. The child stays a native subagent, retaining its completion routing, sandbox policy, run timeout, and cleanup choice. `cleanup: "delete"` uses session deletion to snapshot the checkout before removal; `"keep"` retains it under the normal idle and archive lifecycle. Session lists and the Worktrees page can inspect the recorded worktree without making the child a sidebar session.
+Hidden children use the same session worktree preparation and persisted binding as visible sessions. Acceptance does not wait for checkout; the first agent turn waits until the managed workspace is ready. The child stays a native subagent, retaining its completion routing, sandbox policy, run timeout, and cleanup choice. `cleanup: "delete"` uses session deletion to snapshot the checkout before removal; `"keep"` retains it under the normal idle and archive lifecycle. Session lists and the Worktrees page can inspect the recorded worktree without making the child a sidebar session.
 
 For hidden children, `projectId` requires `worktree: true`. Worktree names and base refs also require `worktree: true`. `projectId` and `cwd` are mutually exclusive. `group`, `projectGitUrl`, and cloud placement profiles remain visible-only; ACP does not accept managed-worktree parameters. See [Sub-agent tool parameters](/en/tools/subagents/tool-reference#tool-parameters).
 
@@ -1026,6 +1079,8 @@ A Git timeout records its removal stage, elapsed milliseconds, attempt count, an
 When cleanup recaptures a workspace created by an older build, current Git eligibility excludes ignored `dist/` and `.cache/openclaw-bun/` output even if an older capture accepted those paths. This retires capture membership without deleting files; tracked or explicitly admitted inputs remain eligible.
 
 A rejected local workspace checkpoint or archive overlay is terminal for automatic application. Accepted checkpoints can accumulate more data than one archive overlay permits; that rejection also preserves the checkout and records the byte count, limit, and largest new paths. Idle cleanup preserves its result reservation, any saved Git ref, and guest files, and records a cleanup deferral instead of retrying removal on a timer. The cleanup summary (`openclaw worktrees gc --json` or `worktrees.gc`) names the reserved result and guest path. Reduce the change and checkpoint the corrected workspace, or recover the files manually, then run `openclaw worktrees gc --retry-deferred`. The existing result byte and path limits remain enforced; an explicit retry does not reapply the rejected result.
+
+If a pending guest checkpoint contains an unsafe path, idle cleanup preserves the worktree and reports the reserved result. A directory name with a literal backslash on a POSIX guest can trigger this check. Rename the invalid entry in the guest workspace, checkpoint the corrected changes, then run `openclaw worktrees gc --retry-deferred`.
 
 If removal reports a pending integration, finish the original `github_publish prepare_pr` or `refresh_base` action before archiving. If it names a file above the 64 MiB workspace result limit, move the file outside the workspace or reduce its size before retrying. Use `openclaw sandbox recover` when the error gives you the command for an eligible guest file.
 
@@ -1413,7 +1468,13 @@ No new persisted cleanup flag is required: existing recovery records protect the
 branches until their recovery obligations expire. Repositories with no remaining
 registry or pending records are not discovered by this sweep.
 
-For partial clones, `openclaw worktrees gc --retry-deferred` also checks the
+If Git maintenance is deferred because of sandbox access, retrying can't
+override that decision. If missing objects block your work, repair the repository
+inside an already authorized isolated environment or recover it from a trusted
+source. OpenClaw doesn't fall back to host repair. Making a mount read-only
+doesn't establish whether a sandbox changed the metadata while it had write access.
+
+For eligible partial clones, `openclaw worktrees gc --retry-deferred` also checks the
 objects needed by all Git-registered worktree indexes and current HEAD trees
 during repository maintenance.
 It fetches missing objects from the existing promisor remote in bounded batches,
@@ -1434,7 +1495,7 @@ the remote require recovery from another copy.
 Gateway Git inspections also use only locally available objects. In partial
 clones, missing objects can leave optional checkout, branch, or diff facts
 unavailable instead of downloading packs during a read. Explicit fetches,
-checkout preparation, and requested object repair retain their transfer behavior.
+checkout preparation, and eligible object repair retain their transfer behavior.
 
 UI preferences and other unrelated configuration writes do not interrupt cleanup.
 Changes to cleanup inputs, such as the worktree root or capacity, agent workspaces,

@@ -215,6 +215,9 @@ Public failure reports retain the rejected schema area, such as `gateway.*`,
 while hiding operator-defined keys and rejected values. Admission still runs
 when the selected package version matches the installed version; the no-op
 decision follows validation of the selected artifact and live installation.
+Release updates accept supported legacy settings in a single config file without
+rewriting it, so Doctor on the new version can migrate them. Unknown keys still
+report `invalid-config`.
 When switching channels, Doctor can prepare a read-only projection of supported
 legacy fields for database checks. Each projection stays bound to its original
 config bytes and include files. If the managed service uses another profile,
@@ -1128,16 +1131,23 @@ and the launcher rolls back if it cannot become ready. Existing package files
 are not replaced under the running Gateway.
 
 A Git checkout can prepare an exact commit without a tracking branch. Run
-`openclaw update --sha <commit> --no-restart` and leave the channel unchanged.
+`openclaw update --sha <commit>` with or without `--channel dev`. The CLI
+prepares it, then restarts the Gateway (`--no-restart` keeps the serving
+release until the next start).
 Add `--dry-run` to compare the local commit's package version with the serving
 release. If the version is older or the downgrade risk is unknown, confirm
-interactively or pass `--yes`.
+interactively or pass `--yes` before the channel is saved. An earlier commit
+with the same version does not require downgrade confirmation.
 
 During the first conversion, existing package entry points forward to the
 launcher and an owned user service's definition is staged with its existing
 arguments, environment, runtime pin, and a definition backup. Staging does not
 start or restart the Gateway. System-owned definitions continue through the
 forwarding entries.
+A sealed default-profile systemd user unit stays unchanged with a warning. A
+sealed named-profile service using the shared package still refuses conversion.
+An effective `ExecStart` pinned directly to a release blocks the update before
+staging; restore the launcher first.
 
 Interactive updates show phase transitions, the current step, and elapsed time.
 The phases match the Control UI: requested, staging, validating, activating,
@@ -1261,6 +1271,9 @@ its version cannot be read, or the tagged manifest is unavailable, JSON
 reports `downgradeRisk: null`. Installing an older release or one whose risk
 is unknown requires confirmation or `--yes`. Git revision expressions and short
 commit IDs are rejected by `--tag`. Use a full commit ID with `--sha`.
+`--sha` cannot be combined with `--channel stable` or `--channel beta`, which
+switch to a package release; the update and its `--dry-run` stop before any
+change.
 
 `--tag` applies to one update. The saved `update.channel` continues to govern
 later foreground and automatic updates. Use `--channel` to change that policy.

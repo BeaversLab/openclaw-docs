@@ -151,6 +151,10 @@ candidate it never builds. Stop the Gateway through its actual service manager,
 rebuild the checkout, and start the Gateway through that manager before retrying.
 Do not rebuild its installation while the old Gateway is still serving.
 
+A sealed default-profile systemd user definition keeps its existing command.
+This does not bypass refusal of an `ExecStart` pinned to a release or allow
+conversion of a sealed named-profile service using the shared package.
+
 Linux updates also refresh outdated OpenClaw-managed systemd policy when the core
 is already current or `--no-restart` is set. This policy-only refresh confirms
 `daemon-reload` without stopping the Gateway and preserves operator drop-ins.
@@ -1003,9 +1007,13 @@ Later commands settle what is owed:
   core is already current, where it does not prompt. A shell profile that still
   loads completion the slow way keeps the step owed until an interactive update or
   `openclaw completion --install` upgrades it.
-- An update settles an owed service definition refresh only when it refreshes the
-  service definition itself, as a core update with a restart does. Otherwise the
-  step stays owed and the update repeats the warning.
+- After an update activates a new version, the updater checks the installed
+  service again. A release update does this when the new version's Gateway is
+  ready. It settles an owed service definition refresh when the service starts
+  the updated installation, directly or through the release launcher. Settings that differ
+  from the installer's defaults, such as a Windows task kept on an interactive
+  logon, do not keep the step owed. Otherwise the step stays owed and
+  `openclaw update status` keeps showing it.
 - The next `openclaw update` runs plugin convergence again, including when the
   core is already current, and settles the step when convergence completes.
   Individual plugins that fail to update are reported as plugin warnings, as
@@ -1028,7 +1036,9 @@ Later commands settle what is owed:
 
 A retry that fails keeps the step owed and warns again. It does not fail the
 command, except for the plugin convergence cases above. The command that retried
-it then holds the step in its own run. Gateway startup does not retry owed steps.
+it then holds the step in its own run. Gateway startup does not retry owed steps,
+except that a Gateway reaching readiness for a committed release update rechecks
+an owed service definition refresh.
 With automatic updates on, a Gateway whose core is current can retry owed plugin
 convergence once through an update campaign; see
 [Automatic updates](/en/install/updating/automatic-updates#owed-plugin-steps). See
@@ -1608,7 +1618,7 @@ the sentinel.
 
     Windows cannot rename onto a junction, so a switch removes the old junction and then renames the new one into place. A process killed between those two steps leaves no `git-install\openclaw`; the temporary `.openclaw.release-link-*` junction beside it still names the new release. The next start through the launcher renames it into place, and the next `openclaw update` recreates a missing link.
 
-    Publication selects a release; it does not replace the running Gateway's files. The next Gateway start loads the selected release and upgrades state at boot. With `--no-restart`, publication leaves the old link selected and records the new release as pending for the next service start.
+    Publication selects a release; it does not replace the running Gateway's files. The next Gateway start loads the selected release and upgrades state at boot. With `--no-restart`, publication leaves the old link selected and records the new release as pending for the next service start. `openclaw update repair` leaves that release pending regardless of age and points to `openclaw gateway start`.
 
     A normal release trial records Gateway starts. If the release fails to become ready twice, the launcher restores state files preserved by that trial's upgrade and switches the link back before the next start. A ready Gateway ends the trial. A deferred `--no-restart` start selects the pending release without this two-start fallback.
 
