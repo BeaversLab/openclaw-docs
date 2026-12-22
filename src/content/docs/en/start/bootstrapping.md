@@ -140,6 +140,6 @@ host (for example, `user@gateway-host:~/.openclaw/workspace`).
 
 ## Related docs
 
-- macOS app onboarding: [Onboarding](/en/start/onboarding)
+- First-run setup: [Onboarding](/en/start/onboarding)
 - Workspace layout: [Agent workspace](/en/concepts/agent-workspace)
 - Template contents: [BOOTSTRAP.md template](/en/reference/templates/BOOTSTRAP)

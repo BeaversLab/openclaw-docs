@@ -16,7 +16,6 @@ Use these hubs to discover more of the documentation, including deep dives and r
 - [Index](/en/)
 - [Getting Started](/en/start/getting-started)
 - [Onboarding](/en/start/onboarding)
-- [Onboarding (CLI)](/en/start/wizard)
 - [Setup](/en/start/setup)
 - [Dashboard](/en/web/dashboard) - on the Gateway host it opens at `http://127.0.0.1:18789/`
 - [Help](/en/help)
@@ -116,7 +115,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 - [Agent send CLI](/en/tools/agent-send)
 - [Terminal UI](/en/web/tui)
 - [Browser control](/en/tools/browser)
-- [Browser (Linux troubleshooting)](/en/tools/browser-linux-troubleshooting)
+- [Browser (Linux troubleshooting)](/en/tools/browser/troubleshooting#linux)
 - [Polls](/en/cli/message)
 
 ## Nodes, media, voice
@@ -141,7 +140,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 
 ## macOS companion app (advanced)
 
-- [macOS dev setup](/en/platforms/mac/dev-setup)
+- [macOS dev setup](https://github.com/openclaw/openclaw/blob/main/contributing/platforms/mac/dev-setup.md)
 - [macOS menu bar](/en/platforms/mac/menu-bar)
 - [macOS voice wake](/en/platforms/mac/voicewake)
 - [macOS voice overlay](/en/platforms/mac/voice-overlay)
@@ -192,7 +191,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 ## Testing + release
 
 - [Testing](https://github.com/openclaw/openclaw/blob/main/contributing/reference/test.md)
-- [Release policy](/en/reference/RELEASING)
+- [Release policy](https://github.com/openclaw/openclaw/blob/main/contributing/reference/RELEASING.md)
 - [Device models](/en/reference/device-models)
 
 ## Related

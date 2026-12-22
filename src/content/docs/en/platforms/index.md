@@ -43,7 +43,7 @@ WSL2 for the most Linux-compatible Gateway runtime.
 - Install guide: [Getting Started](/en/start/getting-started)
 - Windows Hub: [Windows](/en/platforms/windows)
 - Gateway runbook: [Gateway](/en/gateway)
-- Mobile release evidence: [Mobile store release readiness](/en/platforms/mobile-store-release-readiness)
+- Mobile release evidence: [Mobile store release readiness](https://github.com/openclaw/openclaw/blob/main/contributing/platforms/mobile-store-release-readiness.md)
 - Gateway configuration: [Configuration](/en/gateway/configuration)
 - Service status: `openclaw gateway status`
 

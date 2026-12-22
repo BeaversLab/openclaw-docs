@@ -16,7 +16,7 @@ Webhook mode shares the Gateway HTTP port (normally `18789`) at `/feishu/events`
 
 - [Feishu setup](/en/channels/feishu/setup) — run the setup wizard and understand durable inbound events.
 - [Feishu access control](/en/channels/feishu/access-control) — DM policy, group policy, mention gating, and chat/user ID lookup.
-- [Feishu troubleshooting](/en/channels/feishu/troubleshooting) — silent bots, missing events, QR setup, and leaked App Secrets.
+- [Feishu troubleshooting](/en/channels/troubleshooting#feishu) — silent bots, missing events, QR setup, and leaked App Secrets.
 - [Feishu advanced configuration](/en/channels/feishu/advanced-configuration) — multiple accounts, limits, streaming, workspace tools, ACP sessions, and multi-agent routing.
 - [Feishu dynamic agents](/en/channels/feishu/dynamic-agents) — per-user agent isolation with its own workspace per DM sender.
 - [Feishu configuration reference](/en/channels/feishu/configuration-reference) — every `channels.feishu` key with its default.
@@ -41,11 +41,11 @@ Every section heading from the previous single-page version keeps its anchor her
 - <a id="get-group%2Fuser-ids" />[Get group/user IDs](/en/channels/feishu/access-control#get-group%2Fuser-ids)
 - <a id="group-ids-(chat_id%2C-format%3A-oc_xxx)" />[Group IDs (chat_id, format: oc_xxx)](</channels/feishu/access-control#group-ids-(chat_id%2C-format%3A-oc_xxx)>)
 - <a id="user-ids-(open_id%2C-format%3A-ou_xxx)" />[User IDs (open_id, format: ou_xxx)](</channels/feishu/access-control#user-ids-(open_id%2C-format%3A-ou_xxx)>)
-- <a id="troubleshooting" />[Troubleshooting](/en/channels/feishu/troubleshooting#troubleshooting)
-- <a id="bot-does-not-respond-in-group-chats" />[Bot does not respond in group chats](/en/channels/feishu/troubleshooting#bot-does-not-respond-in-group-chats)
-- <a id="bot-does-not-receive-messages" />[Bot does not receive messages](/en/channels/feishu/troubleshooting#bot-does-not-receive-messages)
-- <a id="qr-setup-does-not-react-in-the-feishu-mobile-app" />[QR setup does not react in the Feishu mobile app](/en/channels/feishu/troubleshooting#qr-setup-does-not-react-in-the-feishu-mobile-app)
-- <a id="app-secret-leaked" />[App Secret leaked](/en/channels/feishu/troubleshooting#app-secret-leaked)
+- <a id="troubleshooting" />[Troubleshooting](/en/channels/troubleshooting#feishu)
+- <a id="bot-does-not-respond-in-group-chats" />[Bot does not respond in group chats](/en/channels/troubleshooting#bot-does-not-respond-in-group-chats)
+- <a id="bot-does-not-receive-messages" />[Bot does not receive messages](/en/channels/troubleshooting#bot-does-not-receive-messages)
+- <a id="qr-setup-does-not-react-in-the-feishu-mobile-app" />[QR setup does not react in the Feishu mobile app](/en/channels/troubleshooting#qr-setup-does-not-react-in-the-feishu-mobile-app)
+- <a id="app-secret-leaked" />[App Secret leaked](/en/channels/troubleshooting#app-secret-leaked)
 - <a id="advanced-configuration" />[Advanced configuration](/en/channels/feishu/advanced-configuration#advanced-configuration)
 - <a id="multiple-accounts" />[Multiple accounts](/en/channels/feishu/advanced-configuration#multiple-accounts)
 - <a id="message-limits" />[Message limits](/en/channels/feishu/advanced-configuration#message-limits)

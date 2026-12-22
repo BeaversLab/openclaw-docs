@@ -214,4 +214,4 @@ profile selection, safe credential input, and background app launch.
 ## Related
 
 - [macOS app](/en/platforms/macos)
-- [macOS IPC flow (Exec approvals)](/en/tools/exec-approvals-advanced#macos-ipc-flow)
+- [macOS IPC flow (Exec approvals)](/en/tools/exec-approvals#macos-ipc-flow)

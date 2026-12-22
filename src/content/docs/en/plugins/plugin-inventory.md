@@ -58,25 +58,25 @@ Each entry lists the package, distribution route, and description.
 
 - **[active-memory](/en/plugins/reference/active-memory)** (`openclaw`) - included in OpenClaw. Runs bounded pre-reply memory retrieval and implements per-agent Remember across conversations for eligible private conversations.
 
-- **[admin-http-rpc](/en/plugins/reference/admin-http-rpc)** (`@openclaw/admin-http-rpc`) - included in OpenClaw. OpenClaw admin HTTP RPC endpoint.
+- **[admin-http-rpc](/en/plugins/admin-http-rpc)** (`@openclaw/admin-http-rpc`) - included in OpenClaw. OpenClaw admin HTTP RPC endpoint.
 
 - **[advisor](/en/plugins/reference/advisor)** (`@openclaw/advisor`) - included in OpenClaw. Reviews ongoing agent work on the session's own model and offers one short correction.
 
-- **[agent-guidance](/en/plugins/reference/agent-guidance)** (`@openclaw/agent-guidance`) - included in OpenClaw. Shares instruction files across selected agents without editing their workspace files.
+- **[agent-guidance](/en/plugins/agent-guidance)** (`@openclaw/agent-guidance`) - included in OpenClaw. Shares instruction files across selected agents without editing their workspace files.
 
-- **[agentsapi](/en/plugins/reference/agentsapi)** (`@openclaw/agentsapi`) - included in OpenClaw. OpenAI Agents API harness with hosted or self-hosted sessions.
+- **[agentsapi](/en/plugins/agentsapi)** (`@openclaw/agentsapi`) - included in OpenClaw. OpenAI Agents API harness with hosted or self-hosted sessions.
 
 - **[alibaba](/en/plugins/reference/alibaba)** (`@openclaw/alibaba-provider`) - included in OpenClaw. Adds video generation provider support.
 
 - **[anthropic](/en/plugins/reference/anthropic)** (`@openclaw/anthropic-provider`) - included in OpenClaw. Anthropic models, Claude CLI, and native Claude session catalog.
 
-- **[apple-fm](/en/plugins/reference/apple-fm)** (`@openclaw/apple-fm-provider`) - included in OpenClaw. On-device Apple Intelligence inference for lightweight setup and short tasks.
+- **[apple-fm](/en/plugins/apple-fm)** (`@openclaw/apple-fm-provider`) - included in OpenClaw. On-device Apple Intelligence inference for lightweight setup and short tasks.
 
 - **[autoreview](/en/plugins/reference/autoreview)** (`@openclaw/autoreview`) - included in OpenClaw. Review changes in the current sandbox with the installed Auto Review helper.
 
 - **[azure-speech](/en/plugins/reference/azure-speech)** (`@openclaw/azure-speech`) - included in OpenClaw. Azure AI Speech text-to-speech (MP3, native Ogg/Opus voice notes, PCM telephony).
 
-- **[beam](/en/plugins/reference/beam)** (`@openclaw/beam`) - included in OpenClaw. Receive coding-session snapshots for viewing and Team handoff.
+- **[beam](/en/plugins/beam)** (`@openclaw/beam`) - included in OpenClaw. Receive coding-session snapshots for viewing and Team handoff.
 
 - **[bifrost](/en/plugins/reference/bifrost)** (`@openclaw/bifrost-provider`) - included in OpenClaw. Adds Bifrost model provider support to OpenClaw.
 
@@ -88,7 +88,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[clawrouter](/en/plugins/reference/clawrouter)** (`@openclaw/clawrouter`) - included in OpenClaw. Adds ClawRouter model provider support to OpenClaw.
 
-- **[cloudflare](/en/plugins/reference/cloudflare)** (`@openclaw/cloudflare`) - included in OpenClaw, and also from npm or ClawHub: `@openclaw/cloudflare`. Cloudflare R2 storage for named OpenClaw storage locations.
+- **[cloudflare](/en/plugins/cloudflare)** (`@openclaw/cloudflare`) - included in OpenClaw, and also from npm or ClawHub: `@openclaw/cloudflare`. Cloudflare R2 storage for named OpenClaw storage locations.
 
 - **[code-mode-quickjs](/en/plugins/reference/code-mode-quickjs)** (`@openclaw/code-mode-quickjs`) - included in OpenClaw. Hardened JavaScript execution for Code Mode using QuickJS in WebAssembly.
 
@@ -112,9 +112,9 @@ Each entry lists the package, distribution route, and description.
 
 - **[file-transfer](/en/plugins/reference/file-transfer)** (`@openclaw/file-transfer`) - included in OpenClaw. Fetch, list, and write files on paired nodes via dedicated node commands. Bypasses bash stdout truncation by using base64 over node.invoke for binaries up to 16 MB.
 
-- **[geolocation](/en/plugins/reference/geolocation)** (`@openclaw/geolocation-plugin`) - included in OpenClaw. Resolves client IP addresses to a coarse city using a locally cached IP-geolocation database.
+- **[geolocation](/en/plugins/geolocation)** (`@openclaw/geolocation-plugin`) - included in OpenClaw. Resolves client IP addresses to a coarse city using a locally cached IP-geolocation database.
 
-- **[github](/en/plugins/reference/github)** (`@openclaw/github`) - included in OpenClaw. Public GitHub link previews and document reader.
+- **[github](/en/plugins/github)** (`@openclaw/github`) - included in OpenClaw. Public GitHub link previews and document reader.
 
 - **[github-copilot](/en/plugins/reference/github-copilot)** (`@openclaw/github-copilot-provider`) - included in OpenClaw. Adds GitHub Copilot model provider support to OpenClaw.
 
@@ -126,13 +126,13 @@ Each entry lists the package, distribution route, and description.
 
 - **[kie](/en/plugins/reference/kie)** (`@openclaw/kie-provider`) - included in OpenClaw. Adds Kie model provider support to OpenClaw.
 
-- **[knowledge](/en/plugins/reference/knowledge)** (`@openclaw/knowledge`) - included in OpenClaw. Evidence-backed knowledge, inspectable in OpenClaw.
+- **[knowledge](/en/plugins/knowledge)** (`@openclaw/knowledge`) - included in OpenClaw. Evidence-backed knowledge, inspectable in OpenClaw.
 
 - **[linux-node](/en/plugins/reference/linux-node)** (`@openclaw/linux-node`) - included in OpenClaw. Desktop notifications, camera capture, and location for Linux node hosts.
 
 - **[litellm](/en/plugins/reference/litellm)** (`@openclaw/litellm-provider`) - included in OpenClaw. Adds LiteLLM model provider support to OpenClaw.
 
-- **[llama-cpp](/en/plugins/reference/llama-cpp)** (`@openclaw/llama-cpp-provider`) - included in OpenClaw, and also from npm or ClawHub: `@openclaw/llama-cpp-provider`. Managed and external llama.cpp servers for GGUF chat, embeddings and local images.
+- **[llama-cpp](/en/plugins/llama-cpp)** (`@openclaw/llama-cpp-provider`) - included in OpenClaw, and also from npm or ClawHub: `@openclaw/llama-cpp-provider`. Managed and external llama.cpp servers for GGUF chat, embeddings and local images.
 
 - **[llm-task](/en/plugins/reference/llm-task)** (`@openclaw/llm-task`) - included in OpenClaw. Generic JSON-only LLM tool for structured tasks callable from workflows.
 
@@ -140,15 +140,15 @@ Each entry lists the package, distribution route, and description.
 
 - **[lmstudio](/en/plugins/reference/lmstudio)** (`@openclaw/lmstudio-provider`) - included in OpenClaw. Adds LM Studio model provider support to OpenClaw.
 
-- **[logbook](/en/plugins/reference/logbook)** (`@openclaw/logbook`) - included in OpenClaw. Automatic work journal: captures periodic screen snapshots from a paired node and turns them into a reviewable timeline of your day.
+- **[logbook](/en/plugins/logbook)** (`@openclaw/logbook`) - included in OpenClaw. Automatic work journal: captures periodic screen snapshots from a paired node and turns them into a reviewable timeline of your day.
 
 - **[mcp-events](/en/plugins/reference/mcp-events)** (`@openclaw/mcp-events`) - included in OpenClaw. Subscribe to events from configured MCP accounts and trigger authored automations.
 
-- **[mcp-relay](/en/plugins/reference/mcp-relay)** (`@openclaw/mcp-relay`) - included in OpenClaw. Connect remote MCP clients to your OpenClaw Gateway.
+- **[mcp-relay](/en/plugins/mcp-relay)** (`@openclaw/mcp-relay`) - included in OpenClaw. Connect remote MCP clients to your OpenClaw Gateway.
 
 - **[memory-core](/en/plugins/reference/memory-core)** (`@openclaw/memory-core`) - included in OpenClaw. Adds agent-callable tools.
 
-- **[memory-wiki](/en/plugins/reference/memory-wiki)** (`@openclaw/memory-wiki`) - included in OpenClaw. Persistent wiki compiler and Obsidian-friendly knowledge vault for OpenClaw.
+- **[memory-wiki](/en/plugins/memory-wiki)** (`@openclaw/memory-wiki`) - included in OpenClaw. Persistent wiki compiler and Obsidian-friendly knowledge vault for OpenClaw.
 
 - **[microsoft](/en/plugins/reference/microsoft)** (`@openclaw/microsoft-speech`) - included in OpenClaw. Adds text-to-speech provider support.
 
@@ -162,13 +162,13 @@ Each entry lists the package, distribution route, and description.
 
 - **[nvidia](/en/plugins/reference/nvidia)** (`@openclaw/nvidia-provider`) - included in OpenClaw. Adds NVIDIA model provider support to OpenClaw.
 
-- **[oc-path](/en/plugins/reference/oc-path)** (`@openclaw/oc-path`) - included in OpenClaw. Adds the openclaw path CLI for oc:// workspace file addressing.
+- **[oc-path](/en/plugins/oc-path)** (`@openclaw/oc-path`) - included in OpenClaw. Adds the openclaw path CLI for oc:// workspace file addressing.
 
 - **[ollama](/en/plugins/reference/ollama)** (`@openclaw/ollama-provider`) - included in OpenClaw. Adds Ollama, Ollama Cloud model provider support to OpenClaw.
 
 - **[omlx](/en/plugins/reference/omlx)** (`@openclaw/omlx-provider`) - included in OpenClaw. Adds Omlx model provider support to OpenClaw.
 
-- **[onepassword](/en/plugins/reference/onepassword)** (`@openclaw/onepassword`) - included in OpenClaw. 1Password SecretRef resolver and curated agent broker with approval policy and SQLite audit history.
+- **[onepassword](/en/plugins/onepassword)** (`@openclaw/onepassword`) - included in OpenClaw. 1Password SecretRef resolver and curated agent broker with approval policy and SQLite audit history.
 
 - **[openai](/en/plugins/reference/openai)** (`@openclaw/openai-provider`) - included in OpenClaw. Adds OpenAI model provider support to OpenClaw.
 
@@ -188,7 +188,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[senseaudio](/en/plugins/reference/senseaudio)** (`@openclaw/senseaudio-provider`) - included in OpenClaw. Adds media understanding provider support.
 
-- **[session-share](/en/plugins/reference/session-share)** (`@openclaw/session-share`) - included in OpenClaw. Read-only OpenClaw sessions on paired gateways.
+- **[session-share](/en/plugins/session-share)** (`@openclaw/session-share`) - included in OpenClaw. Read-only OpenClaw sessions on paired gateways.
 
 - **[sglang](/en/plugins/reference/sglang)** (`@openclaw/sglang-provider`) - included in OpenClaw. Adds SGLang model provider support to OpenClaw.
 
@@ -202,13 +202,13 @@ Each entry lists the package, distribution route, and description.
 
 - **[tts-local-cli](/en/plugins/reference/tts-local-cli)** (`@openclaw/tts-local-cli`) - included in OpenClaw. Adds text-to-speech provider support.
 
-- **[vault](/en/plugins/reference/vault)** (`@openclaw/vault`) - included in OpenClaw. HashiCorp Vault SecretRef provider integration.
+- **[vault](/en/plugins/vault)** (`@openclaw/vault`) - included in OpenClaw. HashiCorp Vault SecretRef provider integration.
 
 - **[vllm](/en/plugins/reference/vllm)** (`@openclaw/vllm-provider`) - included in OpenClaw. Adds vLLM model provider support to OpenClaw.
 
 - **[web-readability](/en/plugins/reference/web-readability)** (`@openclaw/web-readability-plugin`) - included in OpenClaw. Extract readable article content from local HTML web fetch responses.
 
-- **[workboard](/en/plugins/reference/workboard)** (`@openclaw/workboard`) - included in OpenClaw. Dashboard workboard for agent-owned issues and sessions.
+- **[workboard](/en/plugins/workboard)** (`@openclaw/workboard`) - included in OpenClaw. Dashboard workboard for agent-owned issues and sessions.
 
 - **[x](/en/plugins/reference/x)** (`@openclaw/x`) - included in OpenClaw. Allowlisted X mentions and public replies.
 
@@ -254,7 +254,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[comfy](/en/plugins/reference/comfy)** (`@openclaw/comfy-provider`) - npm or ClawHub: `@openclaw/comfy-provider`. Adds ComfyUI model provider support to OpenClaw.
 
-- **[copilot](/en/plugins/reference/copilot)** (`@openclaw/copilot`) - npm or ClawHub: `@openclaw/copilot`. Registers the GitHub Copilot agent runtime.
+- **[copilot](/en/plugins/copilot)** (`@openclaw/copilot`) - npm or ClawHub: `@openclaw/copilot`. Registers the GitHub Copilot agent runtime.
 
 - **[deepinfra](/en/plugins/reference/deepinfra)** (`@openclaw/deepinfra-provider`) - npm or ClawHub: `@openclaw/deepinfra-provider`. Adds DeepInfra model provider support to OpenClaw.
 
@@ -274,7 +274,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[exa](/en/plugins/reference/exa)** (`@openclaw/exa-plugin`) - npm or ClawHub: `@openclaw/exa-plugin`. Adds web search provider support.
 
-- **[facetime](/en/plugins/reference/facetime)** (`@openclaw/facetime`) - npm or ClawHub: `@openclaw/facetime`. Experimental FaceTime realtime voice carrier for OpenClaw agents.
+- **[facetime](/en/plugins/facetime)** (`@openclaw/facetime`) - npm or ClawHub: `@openclaw/facetime`. Experimental FaceTime realtime voice carrier for OpenClaw agents.
 
 - **[fastino](/en/plugins/reference/fastino)** (`@openclaw/fastino-provider`) - npm or ClawHub: `@openclaw/fastino-provider`. Native GLiDE Boolean, Choice and Score decisions.
 
@@ -290,7 +290,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[gmi](/en/plugins/reference/gmi)** (`@openclaw/gmi-provider`) - npm or ClawHub: `@openclaw/gmi-provider`. OpenClaw GMI Cloud provider plugin.
 
-- **[google-meet](/en/plugins/reference/google-meet)** (`@openclaw/google-meet`) - npm or ClawHub: `@openclaw/google-meet`. OpenClaw Google Meet participant plugin for joining calls through Chrome or Twilio transports.
+- **[google-meet](/en/plugins/google-meet)** (`@openclaw/google-meet`) - npm or ClawHub: `@openclaw/google-meet`. OpenClaw Google Meet participant plugin for joining calls through Chrome or Twilio transports.
 
 - **[googlechat](/en/plugins/reference/googlechat)** (`@openclaw/googlechat`) - npm or ClawHub: `@openclaw/googlechat`. OpenClaw Google Chat channel plugin for spaces and direct messages.
 
@@ -322,7 +322,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[mattermost](/en/plugins/reference/mattermost)** (`@openclaw/mattermost`) - npm or ClawHub: `@openclaw/mattermost`. OpenClaw Mattermost channel plugin.
 
-- **[memory-lancedb](/en/plugins/reference/memory-lancedb)** (`@openclaw/memory-lancedb`) - npm or ClawHub: `@openclaw/memory-lancedb`. OpenClaw LanceDB-backed long-term memory plugin with auto-recall, auto-capture, and vector search.
+- **[memory-lancedb](/en/plugins/memory-lancedb)** (`@openclaw/memory-lancedb`) - npm or ClawHub: `@openclaw/memory-lancedb`. OpenClaw LanceDB-backed long-term memory plugin with auto-recall, auto-capture, and vector search.
 
 - **[meta](/en/plugins/reference/meta)** (`@openclaw/meta-provider`) - npm or ClawHub: `@openclaw/meta-provider`. Adds Meta model provider support to OpenClaw.
 
@@ -332,7 +332,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[msteams](/en/plugins/reference/msteams)** (`@openclaw/msteams`) - npm or ClawHub: `@openclaw/msteams`. OpenClaw Microsoft Teams channel plugin for bot conversations.
 
-- **[muse](/en/plugins/reference/muse)** (`@openclaw/muse`) - npm or ClawHub: `@openclaw/muse`. Runs Meta models through the Muse Code CLI.
+- **[muse](/en/plugins/muse)** (`@openclaw/muse`) - npm or ClawHub: `@openclaw/muse`. Runs Meta models through the Muse Code CLI.
 
 - **[mxc](/en/plugins/reference/mxc)** (`@openclaw/mxc-sandbox`) - npm or ClawHub: `@openclaw/mxc-sandbox`. OS-level sandboxed tool execution via MXC: runs commands in a Windows ProcessContainer with configured MXC policy files.
 
@@ -344,7 +344,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[novita](/en/plugins/reference/novita)** (`@openclaw/novita-provider`) - npm or ClawHub: `@openclaw/novita-provider`. Adds Novita, Novita AI, Novitaai model provider support to OpenClaw.
 
-- **[onnx](/en/plugins/reference/onnx)** (`@openclaw/onnx`) - npm or ClawHub: `@openclaw/onnx`. Local typed decisions using pinned ONNX classifiers.
+- **[onnx](/en/plugins/onnx)** (`@openclaw/onnx`) - npm or ClawHub: `@openclaw/onnx`. Local typed decisions using pinned ONNX classifiers.
 
 - **[opencode](/en/plugins/reference/opencode)** (`@openclaw/opencode-provider`) - npm or ClawHub: `@openclaw/opencode-provider`. Adds OpenCode model provider support to OpenClaw.
 
@@ -374,13 +374,13 @@ Each entry lists the package, distribution route, and description.
 
 - **[slack](/en/plugins/reference/slack)** (`@openclaw/slack`) - npm or ClawHub: `@openclaw/slack`. OpenClaw Slack channel plugin for channels, DMs, commands, and app events.
 
-- **[slack-huddles](/en/plugins/reference/slack-huddles)** (`@openclaw/slack-huddles`) - npm or ClawHub: `@openclaw/slack-huddles`. Join Slack huddles through a dedicated Slack user in Chrome.
+- **[slack-huddles](/en/plugins/slack-huddles)** (`@openclaw/slack-huddles`) - npm or ClawHub: `@openclaw/slack-huddles`. Join Slack huddles through a dedicated Slack user in Chrome.
 
 - **[sms](/en/plugins/reference/sms)** (`@openclaw/sms`) - npm or ClawHub: `@openclaw/sms`. Twilio SMS/MMS channel plugin for OpenClaw messages.
 
 - **[stepfun](/en/plugins/reference/stepfun)** (`@openclaw/stepfun-provider`) - npm or ClawHub: `@openclaw/stepfun-provider`. Adds StepFun, StepFun Plan model provider support to OpenClaw.
 
-- **[subq](/en/plugins/reference/subq)** (`@openclaw/subq`) - npm or ClawHub: `@openclaw/subq`. SubQ Snap typed decisions (not a conversational model).
+- **[subq](/en/plugins/subq)** (`@openclaw/subq`) - npm or ClawHub: `@openclaw/subq`. SubQ Snap typed decisions (not a conversational model).
 
 - **[synology-chat](/en/plugins/reference/synology-chat)** (`@openclaw/synology-chat`) - npm or ClawHub: `@openclaw/synology-chat`. Synology Chat channel plugin for OpenClaw channels and direct messages.
 
@@ -388,9 +388,9 @@ Each entry lists the package, distribution route, and description.
 
 - **[tavily](/en/plugins/reference/tavily)** (`@openclaw/tavily-plugin`) - npm or ClawHub: `@openclaw/tavily-plugin`. Adds agent-callable tools. Adds web search provider support.
 
-- **[team-reports](/en/plugins/reference/team-reports)** (`@openclaw/team-reports`) - npm or ClawHub: `@openclaw/team-reports`. Daily, weekly, and monthly team activity reports from GitHub and Discord, with model-written summaries, shown in the OpenClaw app.
+- **[team-reports](/en/plugins/team-reports)** (`@openclaw/team-reports`) - npm or ClawHub: `@openclaw/team-reports`. Daily, weekly, and monthly team activity reports from GitHub and Discord, with model-written summaries, shown in the OpenClaw app.
 
-- **[teams-meetings](/en/plugins/reference/teams-meetings)** (`@openclaw/teams-meetings`) - npm or ClawHub: `@openclaw/teams-meetings`. Join Microsoft Teams meetings as a Chrome browser guest.
+- **[teams-meetings](/en/plugins/teams-meetings)** (`@openclaw/teams-meetings`) - npm or ClawHub: `@openclaw/teams-meetings`. Join Microsoft Teams meetings as a Chrome browser guest.
 
 - **[tencent](/en/plugins/reference/tencent)** (`@openclaw/tencent-provider`) - npm or ClawHub: `@openclaw/tencent-provider`. Adds Tencent TokenHub, Tencent Tokenplan model provider support to OpenClaw.
 
@@ -400,13 +400,13 @@ Each entry lists the package, distribution route, and description.
 
 - **[twitch](/en/plugins/reference/twitch)** (`@openclaw/twitch`) - npm or ClawHub: `@openclaw/twitch`. OpenClaw Twitch channel plugin for chat and moderation workflows.
 
-- **[typesafe](/en/plugins/reference/typesafe)** (`@openclaw/typesafe`) - npm or ClawHub: `@openclaw/typesafe`. Typed decision provider for hosted Jev and local System One models.
+- **[typesafe](/en/plugins/typesafe)** (`@openclaw/typesafe`) - npm or ClawHub: `@openclaw/typesafe`. Typed decision provider for hosted Jev and local System One models.
 
 - **[venice](/en/plugins/reference/venice)** (`@openclaw/venice-provider`) - npm or ClawHub: `@openclaw/venice-provider`. Adds Venice model provider support to OpenClaw.
 
 - **[vercel-ai-gateway](/en/plugins/reference/vercel-ai-gateway)** (`@openclaw/vercel-ai-gateway-provider`) - npm or ClawHub: `@openclaw/vercel-ai-gateway-provider`. Adds Vercel AI Gateway model provider support to OpenClaw.
 
-- **[voice-call](/en/plugins/reference/voice-call)** (`@openclaw/voice-call`) - npm or ClawHub: `@openclaw/voice-call`. OpenClaw voice-call plugin for Twilio, Telnyx, and Plivo phone calls.
+- **[voice-call](/en/plugins/voice-call)** (`@openclaw/voice-call`) - npm or ClawHub: `@openclaw/voice-call`. OpenClaw voice-call plugin for Twilio, Telnyx, and Plivo phone calls.
 
 - **[volcengine](/en/plugins/reference/volcengine)** (`@openclaw/volcengine-provider`) - npm or ClawHub: `@openclaw/volcengine-provider`. Adds Volcengine, Volcengine Plan model provider support to OpenClaw.
 
@@ -422,9 +422,9 @@ Each entry lists the package, distribution route, and description.
 
 - **[zalo](/en/plugins/reference/zalo)** (`@openclaw/zalo`) - npm or ClawHub: `@openclaw/zalo`. OpenClaw Zalo channel plugin for bot and webhook chats.
 
-- **[zalouser](/en/plugins/reference/zalouser)** (`@openclaw/zalouser`) - npm or ClawHub: `@openclaw/zalouser`. OpenClaw Zalo Personal Account plugin via native zca-js integration.
+- **[zalouser](/en/plugins/zalouser)** (`@openclaw/zalouser`) - npm or ClawHub: `@openclaw/zalouser`. OpenClaw Zalo Personal Account plugin via native zca-js integration.
 
-- **[zoom-meetings](/en/plugins/reference/zoom-meetings)** (`@openclaw/zoom-meetings`) - npm or ClawHub: `@openclaw/zoom-meetings`. Join Zoom meetings as a Chrome browser guest.
+- **[zoom-meetings](/en/plugins/zoom-meetings)** (`@openclaw/zoom-meetings`) - npm or ClawHub: `@openclaw/zoom-meetings`. Join Zoom meetings as a Chrome browser guest.
 
 ## Source checkout only
 

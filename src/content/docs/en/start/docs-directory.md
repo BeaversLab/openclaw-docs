@@ -13,7 +13,7 @@ For a complete map of the docs, see [Docs hubs](/en/start/hubs).
 ## Start here
 
 - [Getting started](/en/start/getting-started)
-- [Onboarding (CLI)](/en/start/wizard)
+- [Onboarding](/en/start/onboarding#cli-onboarding)
 - [Chat channels](/en/channels)
 - [Configuration](/en/gateway/configuration)
 - [Help](/en/help)

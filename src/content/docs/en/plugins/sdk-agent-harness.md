@@ -125,6 +125,6 @@ eight child pages below. The anchors from the single-page version still resolve 
 - [Runtime Helpers](/en/plugins/sdk-runtime)
 - [Provider Plugins](/en/plugins/sdk-provider-plugins)
 - [Codex Harness](/en/plugins/codex-harness)
-- [Codex harness runtime](/en/plugins/codex-harness-runtime)
+- [Codex runtime behavior](/en/plugins/codex-harness/runtime-behavior)
 - [Copilot SDK harness](/en/plugins/copilot)
 - [Model Providers](/en/concepts/model-providers)

@@ -169,7 +169,7 @@ still resolves. Each entry points at the page that now holds the content.
 - [Agent send](/en/tools/agent-send)
 - [CLI Backends](/en/gateway/cli-backends)
 - [Codex harness](/en/plugins/codex-harness)
-- [Codex harness runtime](/en/plugins/codex-harness-runtime)
+- [Codex runtime behavior](/en/plugins/codex-harness/runtime-behavior)
 - [Multi-agent sandbox tools](/en/tools/multi-agent-sandbox-tools)
 - [`openclaw acp` (bridge mode)](/en/cli/acp)
 - [Sub-agents](/en/tools/subagents)

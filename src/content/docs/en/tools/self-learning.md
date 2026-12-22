@@ -199,6 +199,6 @@ mode to `off`.
 ## Related
 
 - [Skill Workshop](/en/tools/skill-workshop) for the tool, storage, undo, and unused-skill cleanup
-- [Creating skills](/en/tools/creating-skills) for hand-written skills
+- [Creating skills](/en/tools/skills#create-a-skill) for hand-written skills
 - [Skills config](/en/tools/skills-config#workshop-settings) for the Workshop settings
 - [Skills CLI](/en/cli/skills#skill-workshop) for `openclaw skills workshop`

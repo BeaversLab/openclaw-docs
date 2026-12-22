@@ -132,7 +132,7 @@ What to do:
 Related:
 
 - [macOS platform notes](/en/platforms/macos)
-- [Logging](/en/logging)
+- [Logging](/en/gateway/logging)
 - [Doctor](/en/gateway/doctor)
 
 ## macOS LAN commands fail with No route to host

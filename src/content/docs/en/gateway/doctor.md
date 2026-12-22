@@ -40,7 +40,7 @@ does not migrate data.
 | [Provider and route repairs](/en/gateway/doctor/provider-repairs)                | Checks 2b-2g: provider overrides, browser and Chrome MCP readiness, OAuth TLS, and route cleanup.             |
 | [State, session, and plugin repairs](/en/gateway/doctor/state-and-sessions)      | Checks 3-7b: disk layout, cron store, session integrity, model auth, sandbox, and plugin installs.            |
 | [Gateway, service, and security checks](/en/gateway/doctor/gateway-and-services) | Checks 8-17: service migrations, pairing, security warnings, workspace status, auth, health, and supervisors. |
-| [Workspace tips and Dreams UI actions](/en/gateway/doctor/workspace-and-dreams)  | Checks 18-20, plus the Control UI Dreams backfill, reset, and clear actions.                                  |
+| [Workspace tips](/en/gateway/doctor/workspace-and-dreams)                        | Checks 18-20 and workspace recovery.                                                                          |
 
 ## Where each section moved
 
@@ -53,7 +53,6 @@ still resolves. Each entry points at the page that now holds the content.
 - <a id="schema-publication-during-a-2026.9.2-update" />[Schema publication during a 2026.9.2 update](/en/gateway/doctor/config-migrations#schema-publication-during-a-2026.9.2-update)
 - <a id="read-only-lint-mode" />[Read-only lint mode](/en/gateway/doctor/running#read-only-lint-mode)
 - <a id="what-it-does-(summary)" />[What it does (summary)](/en/gateway/doctor/checks#what-it-does-summary)
-- <a id="dreams-ui-backfill-and-reset" />[Dreams UI backfill and reset](/en/gateway/doctor/workspace-and-dreams#dreams-ui-backfill-and-reset)
 - <a id="detailed-behavior-and-rationale" />[Detailed behavior and rationale](/en/gateway/doctor#doctor-pages) — now five pages, listed above.
 - <a id="schema-publication-during-a-2026-9-2-update" />[Schema publication during a 2026.9.2 update](/en/gateway/doctor/config-migrations#schema-publication-during-a-2026-9-2-update)
 - <a id="what-it-does-summary" />[What it does (summary)](/en/gateway/doctor/checks#what-it-does-summary)

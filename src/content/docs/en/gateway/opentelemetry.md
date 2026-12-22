@@ -12,7 +12,7 @@ OpenClaw exports diagnostics through the official `diagnostics-otel` plugin
 using **OTLP/HTTP (protobuf)**. Logs can also be written as stdout JSONL for
 container and sandbox log pipelines. Any collector or backend that accepts
 OTLP/HTTP works without code changes. For local file logs, see
-[Logging](/en/logging).
+[Logging](/en/gateway/logging).
 
 - **Diagnostics events** are structured, in-process records emitted by the
   Gateway and bundled plugins for model runs, message flow, sessions, queues,
@@ -74,8 +74,7 @@ points at the page that now holds the content.
 
 ## Related
 
-- [Logging](/en/logging) - file logs, console output, CLI tailing, and the Control UI Logs tab
-- [Gateway logging internals](/en/gateway/logging) - WS log styles, subsystem prefixes, and console capture
+- [Logging](/en/gateway/logging) - file logs, console output, CLI tailing, and the Control UI Logs tab
 - [Diagnostics flags](/en/diagnostics/flags) - targeted debug-log flags
 - [Diagnostics export](/en/gateway/diagnostics) - operator support-bundle tool (separate from OTEL export)
 - [Configuration reference](/en/gateway/config-observability#diagnostics) - full `diagnostics.*` field reference

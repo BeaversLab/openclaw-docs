@@ -241,6 +241,6 @@ Notes:
 
 ## Related docs
 
-- Onboarding hub: [Onboarding (CLI)](/en/start/wizard)
+- Onboarding hub: [Onboarding](/en/start/onboarding#cli-onboarding)
 - Full reference: [CLI Setup Reference](/en/start/wizard-cli-reference)
 - Command reference: [`openclaw onboard`](/en/cli/onboard)

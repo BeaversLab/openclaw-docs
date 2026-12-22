@@ -239,4 +239,4 @@ If Slack login expired, repair it in VNC on a kept lease and rerun with
 
 - [QA overview](/en/concepts/qa-e2e-automation)
 - [Slack channel](/en/channels/slack)
-- [Testing](/en/help/testing)
+- [Testing](https://github.com/openclaw/openclaw/blob/main/contributing/help/testing.md)

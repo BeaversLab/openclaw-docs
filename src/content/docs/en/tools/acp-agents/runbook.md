@@ -75,7 +75,7 @@ Quick `/acp` flow from chat:
     apply and never rewrites Codex thread records. Use explicit ACP only when you want the
     ACP runtime/session model. The embedded Codex support boundary is
     documented in the
-    [Codex harness v1 support contract](/en/plugins/codex-harness-runtime#v1-support-contract).
+    [Codex harness v1 support contract](/en/plugins/codex-harness/v1-support-contract#v1-support-contract).
 
   </Accordion>
   <Accordion title="Model / provider / runtime selection cheat sheet">

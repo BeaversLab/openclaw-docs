@@ -25,7 +25,7 @@ ancestor declaration. A path with no declared ancestor is advanced by default.
 
 Dedicated deep references:
 
-- [Memory configuration reference](/en/reference/memory-config) for `memory.search.*`, `memory.citations`, and the Gateway-selected memory-slot owner's dreaming config (with `plugins.entries.memory-core.config.dreaming` retained for Memory CLI).
+- [Memory configuration reference](/en/reference/memory-config) for `memory.search.*` and `memory.citations`.
 - [Slash commands](/en/tools/slash-commands) for the current built-in + bundled command catalog.
 - Owning channel/plugin pages for channel-specific command surfaces.
 
@@ -39,7 +39,7 @@ Dedicated deep references:
 - [Configuration — gateway](/en/gateway/config-gateway) — gateway config: bind, auth, roles, Control UI, terminal, remote, nodes, TLS, and reload.
 - [Configuration — cloud worker environments](/en/gateway/config-cloud-workers) — cloud worker profiles under `cloudWorkers`, including Crabbox and static SSH development.
 - [Storage locations](/en/concepts/storage-locations) — named storage destinations under `storage.locations`, initialization, and encryption.
-- [Database engines](/en/reference/database-engines) — SQLite defaults and PostgreSQL selection under `database`, connection SecretRefs, and store support.
+- [PostgreSQL operator guide](/en/gateway/postgresql) — SQLite defaults and PostgreSQL selection under `database`, connection SecretRefs, and store support.
 - [Configuration — hooks](/en/gateway/config-hooks) — hook config: HTTP contract, agent payload, session policy, mapping, retries, and Gmail.
 - [Configuration — environment, secrets, and includes](/en/gateway/config-secrets-env) — environment variables, secret providers, auth storage, and `$include` config splitting.
 - [Configuration — audit, logging, diagnostics, and telemetry](/en/gateway/config-observability) — observability config: audit, logging, diagnostics, and telemetry keys.
@@ -122,7 +122,7 @@ Moved to [Configuration — browser, UI, and desktop](/en/gateway/config-browser
 
 ## Gateway
 
-Moved to [Configuration — gateway](/en/gateway/config-gateway). Sections: OpenAI-compatible endpoints, Multi-instance isolation, `gateway.tls`, `gateway.reload`, [`gateway.resources.profile`](/en/gateway/config-gateway#gateway.resources.profile) (`auto` | `standard` | `lean`).
+Moved to [Configuration — gateway](/en/gateway/config-gateway). Sections: [OpenClaw ID protocol](/en/gateway/config-gateway#openclaw-id-protocol), OpenAI-compatible endpoints, Multi-instance isolation, `gateway.tls`, `gateway.reload`, [`gateway.resources.profile`](/en/gateway/config-gateway#gateway.resources.profile) (`auto` | `standard` | `lean`).
 
 <a id="gateway-field-details"></a>
 <a id="openai-compatible-endpoints"></a>

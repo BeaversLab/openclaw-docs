@@ -224,4 +224,4 @@ Beta and dev builds may **not** include a macOS app release. That is fine:
 
 - [Updating](/en/install/updating)
 - [Installer internals](/en/install/installer)
-- [Release policy](/en/reference/RELEASING) - how releases are cut and published into these channels
+- [Release policy](https://github.com/openclaw/openclaw/blob/main/contributing/reference/RELEASING.md) - how releases are cut and published into these channels

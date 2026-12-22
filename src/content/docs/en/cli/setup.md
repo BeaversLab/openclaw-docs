@@ -221,6 +221,6 @@ openclaw setup --non-interactive --accept-risk --mode remote --remote-url wss://
 
 - [CLI reference](/en/cli)
 - [Onboard](/en/cli/onboard)
-- [Onboarding (CLI)](/en/start/wizard)
+- [Onboarding](/en/start/onboarding#cli-onboarding)
 - [Getting started](/en/start/getting-started)
 - [Install overview](/en/install)

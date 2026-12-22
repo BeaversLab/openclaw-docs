@@ -51,7 +51,7 @@ first-run failures see
     --fix`. Direct OpenAI API-key access remains available for non-agent OpenAI
     API surfaces and, through an ordered `openai` API-key profile, for agent
     models too. See [Model providers](/en/concepts/model-providers) and
-    [Onboarding (CLI)](/en/start/wizard).
+    [Onboarding](/en/start/onboarding#cli-onboarding).
   </Accordion>
 
   <Accordion title="Why does OpenClaw still mention legacy OpenAI Codex prefix?">
@@ -87,7 +87,7 @@ first-run failures see
     Yes, fully. OpenAI explicitly allows subscription OAuth usage in external
     tools/workflows like OpenClaw. Onboarding can run the OAuth flow for you.
 
-    See [OAuth](/en/concepts/oauth), [Model providers](/en/concepts/model-providers), and [Onboarding (CLI)](/en/start/wizard).
+    See [OAuth](/en/concepts/oauth), [Model providers](/en/concepts/model-providers), and [Onboarding](/en/start/onboarding#cli-onboarding).
 
   </Accordion>
 

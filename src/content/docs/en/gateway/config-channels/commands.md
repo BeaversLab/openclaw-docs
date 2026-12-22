@@ -36,7 +36,7 @@ The `commands.*` block: which chat command surfaces are registered, and who may 
 <Accordion title="Command details">
 
 - This block configures command surfaces. For the current built-in + bundled command catalog, see [Slash Commands](/en/tools/slash-commands).
-- This page is a **config-key reference**, not the full command catalog. Channel/plugin-owned commands such as QQ Bot `/bot-ping` `/bot-help` `/bot-logs`, LINE `/card`, device-pair `/pair`, memory `/dreaming`, and Talk `/voice` are documented in their channel/plugin pages plus [Slash Commands](/en/tools/slash-commands).
+- This page is a **config-key reference**, not the full command catalog. Channel/plugin-owned commands such as QQ Bot `/bot-ping` `/bot-help` `/bot-logs`, LINE `/card`, device-pair `/pair`, and Talk `/voice` are documented in their channel/plugin pages plus [Slash Commands](/en/tools/slash-commands).
 - Text commands must be **standalone** messages with leading `/`.
 - `native: "auto"` turns on native commands for Discord/Telegram, leaves Slack off.
 - `nativeSkills: "auto"` turns on native skill commands for Discord/Telegram, leaves Slack off.
@@ -61,6 +61,5 @@ The `commands.*` block: which chat command surfaces are registered, and who may 
   - QQ Bot commands: [QQ Bot](/en/channels/qqbot)
   - pairing commands: [Pairing](/en/channels/pairing)
   - LINE card command: [LINE](/en/channels/line)
-  - memory dreaming: [Dreaming](/en/concepts/dreaming)
 
 </Accordion>

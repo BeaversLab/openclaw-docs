@@ -26,12 +26,8 @@ Slack support covers DMs and channels via Slack app integrations. Default transp
 - [Slack Enterprise Grid](/en/channels/slack/enterprise-grid) — org-wide installs across a Grid organization.
 - [Slack manifest and scopes](/en/channels/slack/manifest-and-scopes) — the base app manifest, OAuth scopes, and optional settings.
 - [Slack access control](/en/channels/slack/access-control) — DM policy, channel allowlists, mention gating, and action gates.
-- [Slack threads and sessions](/en/channels/slack/threads-and-sessions) — session keys, reply threading, and Agent View DMs.
-- [Slack message behavior](/en/channels/slack/messaging) — ack reactions, streaming previews, and slash commands.
-- [Slack media and attachments](/en/channels/slack/media) — audio clips, inbound files, chunking, and delivery targets.
-- [Slack charts, tables, and approvals](/en/channels/slack/rich-messages) — native charts, tables, modals, and approval buttons.
-- [Slack events and operations](/en/channels/slack/events) — system events, interactions, and presence polling.
-- [Slack troubleshooting](/en/channels/slack/troubleshooting) — silent channels, ignored DMs, and dead transports.
+- [Slack message behavior](/en/channels/slack/messaging) — ack reactions, streaming previews, slash commands, session keys, reply threading, Agent View DMs, media and attachments, native charts and tables, approval buttons, system events, and presence polling.
+- [Slack troubleshooting](/en/channels/troubleshooting-teams-slack-telegram#slack) — silent channels, ignored DMs, and dead transports.
 
 ## Interaction permissions
 
@@ -117,38 +113,38 @@ Every section heading from the previous single-page version keeps its anchor her
 - <a id="actions-and-gates" />[Actions and gates](/en/channels/slack/access-control#actions-and-gates)
 - <a id="access-control-and-routing" />[Access control and routing](/en/channels/slack/access-control#access-control-and-routing)
 - <a id="group-dms-(mpdms)-and-bots" />[Group DMs (MPDMs) and bots](</channels/slack/access-control#group-dms-(mpdms)-and-bots>)
-- <a id="threading%2C-sessions%2C-and-reply-tags" />[Threading, sessions, and reply tags](/en/channels/slack/threads-and-sessions#threading%2C-sessions%2C-and-reply-tags)
-- <a id="agent-view-dms" />[Agent View DMs](/en/channels/slack/threads-and-sessions#agent-view-dms)
+- <a id="threading%2C-sessions%2C-and-reply-tags" />[Threading, sessions, and reply tags](/en/channels/slack/messaging#threading%2C-sessions%2C-and-reply-tags)
+- <a id="agent-view-dms" />[Agent View DMs](/en/channels/slack/messaging#agent-view-dms)
 - <a id="ack-reactions" />[Ack reactions](/en/channels/slack/messaging#ack-reactions)
 - <a id="emoji-(ackreaction)" />[Emoji (ackReaction)](</channels/slack/messaging#emoji-(ackreaction)>)
 - <a id="scope-(messages.ackreactionscope)" />[Scope (messages.ackReactionScope)](</channels/slack/messaging#scope-(messages.ackreactionscope)>)
 - <a id="text-streaming" />[Text streaming](/en/channels/slack/messaging#text-streaming)
 - <a id="typing-reaction-fallback" />[Typing reaction fallback](/en/channels/slack/messaging#typing-reaction-fallback)
-- <a id="voice-input" />[Voice input](/en/channels/slack/media#voice-input)
-- <a id="media%2C-chunking%2C-and-delivery" />[Media, chunking, and delivery](/en/channels/slack/media#media%2C-chunking%2C-and-delivery)
+- <a id="voice-input" />[Voice input](/en/channels/slack/messaging#voice-input)
+- <a id="media%2C-chunking%2C-and-delivery" />[Media, chunking, and delivery](/en/channels/slack/messaging#media%2C-chunking%2C-and-delivery)
 - <a id="commands-and-slash-behavior" />[Commands and slash behavior](/en/channels/slack/messaging#commands-and-slash-behavior)
-- <a id="native-charts" />[Native charts](/en/channels/slack/rich-messages#native-charts)
-- <a id="native-tables" />[Native tables](/en/channels/slack/rich-messages#native-tables)
-- <a id="plugin-owned-modal-submissions" />[Plugin-owned modal submissions](/en/channels/slack/rich-messages#plugin-owned-modal-submissions)
-- <a id="native-approvals-in-slack" />[Native approvals in Slack](/en/channels/slack/rich-messages#native-approvals-in-slack)
-- <a id="events-and-operational-behavior" />[Events and operational behavior](/en/channels/slack/events#events-and-operational-behavior)
-- <a id="presence-events" />[Presence events](/en/channels/slack/events#presence-events)
-- <a id="troubleshooting" />[Troubleshooting](/en/channels/slack/troubleshooting#troubleshooting)
-- <a id="attachment-media-reference" />[Attachment media reference](/en/channels/slack/media#attachment-media-reference)
-- <a id="supported-media-types" />[Supported media types](/en/channels/slack/media#supported-media-types)
-- <a id="inbound-pipeline" />[Inbound pipeline](/en/channels/slack/media#inbound-pipeline)
-- <a id="thread-root-attachment-inheritance" />[Thread-root attachment inheritance](/en/channels/slack/media#thread-root-attachment-inheritance)
-- <a id="multi-attachment-handling" />[Multi-attachment handling](/en/channels/slack/media#multi-attachment-handling)
-- <a id="size%2C-download%2C-and-model-limits" />[Size, download, and model limits](/en/channels/slack/media#size%2C-download%2C-and-model-limits)
-- <a id="known-limits" />[Known limits](/en/channels/slack/media#known-limits)
-- <a id="related-documentation" />[Related documentation](/en/channels/slack/media#related-documentation)
+- <a id="native-charts" />[Native charts](/en/channels/slack/messaging#native-charts)
+- <a id="native-tables" />[Native tables](/en/channels/slack/messaging#native-tables)
+- <a id="plugin-owned-modal-submissions" />[Plugin-owned modal submissions](/en/channels/slack/messaging#plugin-owned-modal-submissions)
+- <a id="native-approvals-in-slack" />[Native approvals in Slack](/en/channels/slack/messaging#native-approvals-in-slack)
+- <a id="events-and-operational-behavior" />[Events and operational behavior](/en/channels/slack/messaging#events-and-operational-behavior)
+- <a id="presence-events" />[Presence events](/en/channels/slack/messaging#presence-events)
+- <a id="troubleshooting" />[Troubleshooting](/en/channels/troubleshooting-teams-slack-telegram#slack)
+- <a id="attachment-media-reference" />[Attachment media reference](/en/channels/slack/messaging#attachment-media-reference)
+- <a id="supported-media-types" />[Supported media types](/en/channels/slack/messaging#supported-media-types)
+- <a id="inbound-pipeline" />[Inbound pipeline](/en/channels/slack/messaging#inbound-pipeline)
+- <a id="thread-root-attachment-inheritance" />[Thread-root attachment inheritance](/en/channels/slack/messaging#thread-root-attachment-inheritance)
+- <a id="multi-attachment-handling" />[Multi-attachment handling](/en/channels/slack/messaging#multi-attachment-handling)
+- <a id="size%2C-download%2C-and-model-limits" />[Size, download, and model limits](/en/channels/slack/messaging#size%2C-download%2C-and-model-limits)
+- <a id="known-limits" />[Known limits](/en/channels/slack/messaging#known-limits)
+- <a id="related-documentation" />[Related documentation](/en/channels/slack/messaging#related-documentation)
 - <a id="user-identity-post-as-a-real-person" />[User identity (post as a real person)](/en/channels/slack/setup#user-identity-post-as-a-real-person)
 - <a id="group-dms-mpdms-and-bots" />[Group DMs (MPDMs) and bots](/en/channels/slack/access-control#group-dms-mpdms-and-bots)
-- <a id="threading-sessions-and-reply-tags" />[Threading, sessions, and reply tags](/en/channels/slack/threads-and-sessions#threading-sessions-and-reply-tags)
+- <a id="threading-sessions-and-reply-tags" />[Threading, sessions, and reply tags](/en/channels/slack/messaging#threading-sessions-and-reply-tags)
 - <a id="emoji-ackreaction" />[Emoji (ackReaction)](/en/channels/slack/messaging#emoji-ackreaction)
 - <a id="scope-messages-ackreactionscope" />[Scope (messages.ackReactionScope)](/en/channels/slack/messaging#scope-messages-ackreactionscope)
-- <a id="media-chunking-and-delivery" />[Media, chunking, and delivery](/en/channels/slack/media#media-chunking-and-delivery)
-- <a id="size-download-and-model-limits" />[Size, download, and model limits](/en/channels/slack/media#size-download-and-model-limits)
+- <a id="media-chunking-and-delivery" />[Media, chunking, and delivery](/en/channels/slack/messaging#media-chunking-and-delivery)
+- <a id="size-download-and-model-limits" />[Size, download, and model limits](/en/channels/slack/messaging#size-download-and-model-limits)
 - <a id="socket-mode-default" />[Socket Mode (default)](/en/channels/slack/setup#socket-mode-default)
 - <a id="create-a-new-slack-app" />[Create a new Slack app](/en/channels/slack/setup#create-a-new-slack-app)
 - <a id="configure-openclaw" />[Configure OpenClaw](/en/channels/slack/setup#configure-openclaw)
@@ -165,15 +161,15 @@ Every section heading from the previous single-page version keeps its anchor her
 - <a id="dm-policy" />[DM policy](/en/channels/slack/access-control#dm-policy)
 - <a id="channel-policy" />[Channel policy](/en/channels/slack/access-control#channel-policy)
 - <a id="mentions-and-channel-users" />[Mentions and channel users](/en/channels/slack/access-control#mentions-and-channel-users)
-- <a id="inbound-attachments" />[Inbound attachments](/en/channels/slack/media#inbound-attachments)
-- <a id="outbound-text-and-files" />[Outbound text and files](/en/channels/slack/media#outbound-text-and-files)
-- <a id="delivery-targets" />[Delivery targets](/en/channels/slack/media#delivery-targets)
-- <a id="no-replies-in-channels" />[No replies in channels](/en/channels/slack/troubleshooting#no-replies-in-channels)
-- <a id="dm-messages-ignored" />[DM messages ignored](/en/channels/slack/troubleshooting#dm-messages-ignored)
-- <a id="agent-view-dms-share-one-session" />[Agent View DMs share one session](/en/channels/slack/troubleshooting#agent-view-dms-share-one-session)
-- <a id="socket-mode-not-connecting" />[Socket mode not connecting](/en/channels/slack/troubleshooting#socket-mode-not-connecting)
-- <a id="http-mode-not-receiving-events" />[HTTP mode not receiving events](/en/channels/slack/troubleshooting#http-mode-not-receiving-events)
-- <a id="native-slash-commands-not-firing" />[Native/slash commands not firing](/en/channels/slack/troubleshooting#native-slash-commands-not-firing)
+- <a id="inbound-attachments" />[Inbound attachments](/en/channels/slack/messaging#inbound-attachments)
+- <a id="outbound-text-and-files" />[Outbound text and files](/en/channels/slack/messaging#outbound-text-and-files)
+- <a id="delivery-targets" />[Delivery targets](/en/channels/slack/messaging#delivery-targets)
+- <a id="no-replies-in-channels" />[No replies in channels](/en/channels/troubleshooting-teams-slack-telegram#no-replies-in-channels)
+- <a id="dm-messages-ignored" />[DM messages ignored](/en/channels/troubleshooting-teams-slack-telegram#dm-messages-ignored)
+- <a id="agent-view-dms-share-one-session" />[Agent View DMs share one session](/en/channels/troubleshooting-teams-slack-telegram#agent-view-dms-share-one-session)
+- <a id="socket-mode-not-connecting" />[Socket mode not connecting](/en/channels/troubleshooting-teams-slack-telegram#socket-mode-not-connecting)
+- <a id="http-mode-not-receiving-events" />[HTTP mode not receiving events](/en/channels/troubleshooting-teams-slack-telegram#http-mode-not-receiving-events)
+- <a id="native-slash-commands-not-firing" />[Native/slash commands not firing](/en/channels/troubleshooting-teams-slack-telegram#native-slash-commands-not-firing)
 
 ## Configuration reference
 

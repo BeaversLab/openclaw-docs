@@ -27,7 +27,7 @@ For the common local setup, OpenClaw setup can offer a user-confirmed Homebrew i
   <Card title="Private API" icon="wand-sparkles" href="/en/channels/imessage/private-api">
     Disable SIP, inject the helper, and unlock the native actions.
   </Card>
-  <Card title="Troubleshooting" icon="wrench" href="/en/channels/imessage/troubleshooting">
+  <Card title="Troubleshooting" icon="wrench" href="/en/channels/troubleshooting#imessage">
     Fixes for silent inbound, ignored chats, and failed attachments.
   </Card>
 </CardGroup>
@@ -41,7 +41,7 @@ For the common local setup, OpenClaw setup can offer a user-confirmed Homebrew i
 - [iMessage media and attachments](/en/channels/imessage/media) — attachment ingestion and staging, outbound chunking, and delivery target formats.
 - [iMessage private API actions](/en/channels/imessage/rich-messages) — tapbacks, threaded replies, effects, native polls, approval controls, and agent questions.
 - [iMessage message behavior](/en/channels/imessage/messaging) — split-send DM coalescing and automatic inbound recovery after a restart.
-- [iMessage troubleshooting](/en/channels/imessage/troubleshooting) — symptom-first fixes and the configuration reference links.
+- [iMessage troubleshooting](/en/channels/troubleshooting#imessage) — symptom-first fixes for send, receive, permissions, and remote attachments.
 
 ## Where each section moved
 
@@ -64,8 +64,8 @@ Every section heading from the previous single-page version keeps its anchor her
 - <a id="inbound-recovery-after-a-bridge-or-gateway-restart" />[Inbound recovery after a bridge or gateway restart](/en/channels/imessage/messaging#inbound-recovery-after-a-bridge-or-gateway-restart)
 - <a id="operator-visible-signal" />[Operator-visible signal](/en/channels/imessage/messaging#operator-visible-signal)
 - <a id="migration" />[Migration](/en/channels/imessage/messaging#migration)
-- <a id="troubleshooting" />[Troubleshooting](/en/channels/imessage/troubleshooting#troubleshooting)
-- <a id="configuration-reference-pointers" />[Configuration reference pointers](/en/channels/imessage/troubleshooting#configuration-reference-pointers)
+- <a id="troubleshooting" />[Troubleshooting](/en/channels/troubleshooting#imessage)
+- <a id="configuration-reference-pointers" />[Configuration reference pointers](/en/gateway/config-channels#imessage)
 - <a id="requirements-and-permissions-macos" />[Requirements and permissions (macOS)](/en/channels/imessage/setup#requirements-and-permissions-macos)
 - <a id="media-chunking-and-delivery-targets" />[Media, chunking, and delivery targets](/en/channels/imessage/media#media-chunking-and-delivery-targets)
 - <a id="coalescing-split-send-dms-command-+-url-in-one-composition" />[Coalescing split-send DMs (command + URL in one composition)](/en/channels/imessage/messaging#coalescing-split-send-dms-command-+-url-in-one-composition)
@@ -93,13 +93,13 @@ Every section heading from the previous single-page version keeps its anchor her
 - <a id="inbound-tapbacks" />[Inbound tapbacks](/en/channels/imessage/rich-messages#inbound-tapbacks)
 - <a id="approval-polls-and-reactions" />[Approval polls and reactions](/en/channels/imessage/rich-messages#approval-polls-and-reactions)
 - <a id="question-reactions-1-2-3-4" />[Agent questions](/en/channels/imessage/rich-messages#question-reactions-1-2-3-4)
-- <a id="imsg-not-found-or-rpc-unsupported" />[imsg not found or RPC unsupported](/en/channels/imessage/troubleshooting#imsg-not-found-or-rpc-unsupported)
-- <a id="messages-send-but-inbound-imessages-do-not-arrive" />[Messages send but inbound iMessages do not arrive](/en/channels/imessage/troubleshooting#messages-send-but-inbound-imessages-do-not-arrive)
-- <a id="gateway-is-not-running-on-macos" />[Gateway is not running on macOS](/en/channels/imessage/troubleshooting#gateway-is-not-running-on-macos)
-- <a id="dms-are-ignored" />[DMs are ignored](/en/channels/imessage/troubleshooting#dms-are-ignored)
-- <a id="group-messages-are-ignored" />[Group messages are ignored](/en/channels/imessage/troubleshooting#group-messages-are-ignored)
-- <a id="remote-attachments-fail" />[Remote attachments fail](/en/channels/imessage/troubleshooting#remote-attachments-fail)
-- <a id="macos-permission-prompts-were-missed" />[macOS permission prompts were missed](/en/channels/imessage/troubleshooting#macos-permission-prompts-were-missed)
+- <a id="imsg-not-found-or-rpc-unsupported" />[imsg not found or RPC unsupported](/en/channels/troubleshooting#imsg-not-found-or-rpc-unsupported)
+- <a id="messages-send-but-inbound-imessages-do-not-arrive" />[Messages send but inbound iMessages do not arrive](/en/channels/troubleshooting#messages-send-but-inbound-imessages-do-not-arrive)
+- <a id="gateway-is-not-running-on-macos" />[Gateway is not running on macOS](/en/channels/troubleshooting#gateway-is-not-running-on-macos)
+- <a id="dms-are-ignored" />[DMs are ignored](/en/channels/troubleshooting#common-failures)
+- <a id="group-messages-are-ignored" />[Group messages are ignored](/en/channels/troubleshooting#group-messages-are-ignored)
+- <a id="remote-attachments-fail" />[Remote attachments fail](/en/channels/troubleshooting#remote-attachments-fail)
+- <a id="macos-permission-prompts-were-missed" />[macOS permission prompts were missed](/en/channels/troubleshooting#macos-permission-prompts-were-missed)
 
 ## Related
 

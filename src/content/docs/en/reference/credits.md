@@ -28,4 +28,4 @@ MIT, copyright OpenClaw Foundation. Third-party notices for incorporated or adap
 ## Related
 
 - [OpenClaw lore](/en/start/lore) - the backstory behind the name, the shell, and the space lobster
-- [Pull request review flow](/en/reference/pull-request-review-flow) - how a contribution moves through Barnacle and ClawSweeper review
+- [Pull request review flow](https://github.com/openclaw/openclaw/blob/main/contributing/reference/pull-request-review-flow.md) - how a contribution moves through Barnacle and ClawSweeper review

@@ -73,6 +73,6 @@ still resolves. Each entry points at the page that now holds the content.
 
 - [Maturity scorecard](/en/maturity/scorecard)
 - [Personal agent benchmark pack](/en/concepts/personal-agent-benchmark-pack)
-- [QA Channel](/en/channels/qa-channel)
-- [Testing](/en/help/testing)
+- [QA Channel](https://github.com/openclaw/openclaw/blob/main/contributing/channels/qa-channel.md)
+- [Testing](https://github.com/openclaw/openclaw/blob/main/contributing/help/testing.md)
 - [Dashboard](/en/web/dashboard)
