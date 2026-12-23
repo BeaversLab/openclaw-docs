@@ -51,18 +51,16 @@ Same-conversation collaborative steering is enabled by default on other inbound 
 - `collect`: do not steer. Coalesce compatible queued messages into a **single** followup turn after the quiet window. Messages must share routing, authorization, and execution settings and must not have distinct exclusive admission lifecycles.
 - `interrupt`: abort the active run for that session, then run the newest message. This cancellation does not resume the old turn through Gateway restart recovery.
 
-Messages from channels using durable ingress admission, including Discord and Telegram, keep separate followup turns: `collect` behaves like `followup` there. Each message owns an exclusive admission lifecycle so one source cannot commit before another rejects a combined turn. Compatible Gateway `chat.send` inputs use non-exclusive lifecycles and can still collect.
+Waiting messages from people run in order before background results. After five consecutive messages from people, the oldest runnable entry goes next. `/followup` keeps its place, so later ordinary messages can pass it.
+
+Durable ingress (including Discord and Telegram) keeps separate followup turns even in `collect`: exclusive admission prevents partial commits. Compatible Gateway `chat.send` inputs have non-exclusive lifecycles and can collect.
 
 Slack’s [inbound debounce](/en/concepts/messages#inbound-debouncing) still combines compatible messages before they enter the reply queue when enabled. An explicit queue mode overrides the Slack DM default.
 
 For runtime-specific timing and dependency behavior, see [Steering queue](/en/concepts/queue-steering). For the explicit `/steer <message>` command, see [Steer](/en/tools/steer).
 
-After a graceful restart, a marked running root session receives one ordinary
-resume input. Accepted, unconsumed user inputs follow in FIFO order under their
-recorded senders' current authority. Their durable rows also retain custody after
-a crash, without needing a shutdown marker. New messages use the normal steering
-and queue rules while the resumed run works; there is no special
-recovery-predecessor admission wait. Explicit Stop and `interrupt` remain terminal.
+After graceful restart, a marked running root session gets one ordinary resume input. Accepted unconsumed user inputs follow in order under their senders' current authority. Durable rows survive crashes without shutdown markers. New messages follow normal steering and queue rules without waiting for recovery. Stop and `interrupt` remain terminal. People and automation follow-ups need not wait for older command results, delivered individually.
+
 See [Restart recovery](/en/gateway/restart-recovery#automatic-resume).
 
 Queued Gateway input retains its authenticated requester. Each new execution resolves current applicable policy. Collecting messages requires compatible operator sources and tool permissions.

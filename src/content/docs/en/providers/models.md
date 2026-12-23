@@ -39,6 +39,7 @@ Pick a provider, authenticate, then set the default model as `provider/model`.
 - [Mistral](/en/providers/mistral)
 - [Moonshot AI (Kimi + Kimi Coding)](/en/providers/moonshot)
 - [NovitaAI](/en/providers/novita)
+- [omp pass](/en/providers/stencil)
 - [OpenAI (API + Codex)](/en/providers/openai)
 - [OpenCode (Zen + Go)](/en/providers/opencode)
 - [OpenRouter](/en/providers/openrouter)

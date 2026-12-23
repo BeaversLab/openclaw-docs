@@ -75,6 +75,7 @@ Hosted providers with an OpenAI-compatible API share one setup flow: see
 - [Ollama (cloud + local models)](/en/providers/ollama)
 - [Ollama Cloud](/en/providers/ollama-cloud)
 - [oMLX (local Apple Silicon models)](/en/providers/omlx)
+- [omp pass](/en/providers/stencil)
 - [OpenAI (API + Codex)](/en/providers/openai)
 - [OpenCode](/en/providers/opencode)
 - [OpenCode Go](/en/providers/opencode-go)
