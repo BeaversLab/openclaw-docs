@@ -92,6 +92,8 @@ The shared opt-outs `update.checkOnStart: false` and
 activation. `update.auto.enabled` controls Gateway updates; it does not control
 this node-specific default.
 
+Opting out only stops future updates; to leave a newer version the node already installed, run `openclaw update` on that machine and restart the node. If the update says that the node keeps its newer version, run the command it prints. Use this only for nodes that start from the `openclaw` installation you update. Nodes installed or started with `npx` have their own copy.
+
 To check the connected node's runtime version, run `openclaw nodes status --json`
 from a CLI connected to its Gateway and inspect `nodes[].version`.
 `openclaw --version` reports that CLI's installed version, which can differ
