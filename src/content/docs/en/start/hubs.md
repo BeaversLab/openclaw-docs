@@ -28,7 +28,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 ## Installation + updates
 
 - [Install overview](/en/install)
-- [Installer internals](/en/install/installer)
+- [Installer](/en/install/installer)
 - [Docker](/en/install/docker)
 - [Nix](/en/install/nix)
 - [Updating / rollback](/en/install/updating)
@@ -173,15 +173,12 @@ Use these hubs to discover more of the documentation, including deep dives and r
 ## Workspace + templates
 
 - [Skills](/en/tools/skills)
-- [ClawHub](/en/clawhub)
 - [Skills config](/en/tools/skills-config)
 - [Default AGENTS](/en/reference/AGENTS.default)
 - [Templates: AGENTS](/en/reference/templates/AGENTS)
 - [Templates: BOOTSTRAP](/en/reference/templates/BOOTSTRAP)
-- [Retired HEARTBEAT.md workspace file](/en/reference/templates/HEARTBEAT)
 - [Templates: IDENTITY](/en/reference/templates/IDENTITY)
 - [Templates: SOUL](/en/reference/templates/SOUL)
-- [Templates: AGENTS](/en/reference/templates/AGENTS)
 - [Templates: USER](/en/reference/templates/USER)
 
 ## Project
