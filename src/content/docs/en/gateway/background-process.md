@@ -49,6 +49,7 @@ Commands sent to a remote node (`host=node`) run to completion and never create 
 - Use `background: true` only for an independent service. The limits are 16 services per session and 64 per Gateway. At the limit, new services fail to start; stop one with `process kill`.
 - **Stop** and `/stop` cancel ordinary commands but leave services running.
 - Resetting, starting a new, deleting, or archiving a session stops everything it started.
+- Deleting an automation that runs in its own session stops the commands and services its runs started. Turning it off leaves them running.
 - A hidden subagent's services stop when the subagent finishes. To keep a service, start it from the parent session.
 - When a one-shot `openclaw agent --local` run ends, its services keep running and are printed.
 - Processes a command leaves behind (`cmd &`, `nohup`, `setsid`, `disown`, or a daemon such as `nginx`) are reported with a session ID, so you can stop them. Their later output is discarded; redirect it to a file to keep it.
@@ -153,7 +154,7 @@ To run managed background work on a paired device, enable [session hosting](/en/
 
 ## Control UI
 
-Open **Processes** from the chat side panel's **+** menu or the header's **Panels** menu. It shows this conversation's running and recently finished commands with their status, duration, and output. **Stop** ends one process.
+Open **Processes** from the chat side panel's **+** menu or the header's **Panels** menu. It shows this conversation's running and recently finished commands with their status, duration, and output. **Stop** ends one process. An automation's chat also shows commands from its runs, including after you turn the automation off, except from runs you can't open.
 
 ## Process cleanup
 
