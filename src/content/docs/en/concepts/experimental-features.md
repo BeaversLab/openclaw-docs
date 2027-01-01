@@ -25,11 +25,11 @@ All [plugin APIs](/en/plugins/sdk-overview#api-stability) are also experimental,
 
 ## Control UI Labs
 
-Open **Settings → Labs** to switch experiments on or off. A change saves to the Gateway config and applies without a restart.
+**Settings → Labs** saves changes to Gateway config without a restart.
 
 Labs includes Audio recordings, Speech bubbles, Decision assistance, Composer predictions, Usage-ranked tool index, This computer’s desktop, OpenClaw ID remote access, and Cloud device desktop.
 
-- **Audio recordings** is off by default. Turn it on to [send mic clips](/en/web/control-ui/chat#send-a-recording) to compatible models. When off, the mic dictates text; you can still upload files and play recordings.
+- **Audio recordings** (off by default) replaces dictation with [mic clips](/en/web/control-ui/chat#send-a-recording) and lets agents use `read` to send accessible WAV or MP3 recordings by path to the selected audio-capable model. File drops and playback work either way.
 - **Cloud device desktop** controls access to existing desktop-capable workers. Changing a profile’s `settings.desktop` affects only newly provisioned workers.
 
 These features have left Labs:
@@ -160,7 +160,7 @@ No service URL has a production default yet. The Gateway reports `unconfigured` 
 ### Turn on remote access
 
 1. Open the account menu (your avatar, bottom left).
-   - **v2:** choose **Set up remote access**, then sign in. If setup can't start yet, OpenClaw says why first.
+   - **v2:** choose **Set up remote access**, then sign in. If setup can't start, OpenClaw says why.
    - **v1** (`protocol: "v1"`): choose **Sign in with OpenClaw ID**, then **Turn on remote access**. If setup asks for a **Link code**, get one from **Add a claw** at `https://claws.<loaderDomain>/link`.
 2. Choose a name. The address is `<name>-<account tag>.<loaderDomain>`.
 3. Save the recovery kit (`OCK1-…` on v1, `OCK2-…` on v2) and confirm that you saved it. The kit never leaves the browser.
@@ -172,7 +172,7 @@ Through a personal sign-in, setup also tries to [link OpenClaw ID to your profil
 
 The Gateway log records who ran each step (`openclaw-id: remote access …`).
 
-New setups use v2 unless you [select v1](/en/gateway/config-gateway#openclaw-id-protocol). V2 setup needs HTTPS or localhost and refuses an OpenClaw ID linked to another profile. Upgrades and resets need a local connection. Without a personal sign-in, [connect over SSH](/en/gateway/remote#set-up-openclaw-id-over-ssh).
+New setups use v2 unless you [select v1](/en/gateway/config-gateway#openclaw-id-protocol). V2 setup needs HTTPS or localhost and refuses an OpenClaw ID linked to another profile. [Upgrades](/en/cli/id#upgrade-remote-access) work the same way. Resets must be local. Without a personal sign-in, [connect over SSH](/en/gateway/remote#set-up-openclaw-id-over-ssh).
 
 ### Sign in with OpenClaw ID
 
@@ -206,7 +206,7 @@ A member's role comes from their Gateway profile, as defined in `gateway.roles.d
 Adding presets rewrites the config file as JSON and removes JSON5 comments. The preset repair in `openclaw doctor` does the same.
 </Warning>
 
-**Choose a role.** On **Access**, pick the invite's role from the defined roles. **Operator** is preselected when defined; otherwise the first role alphabetically. Roles with `operator.admin` are marked **Administrator access** and need confirmation. With no roles defined, add one in config first. Role names use 1–64 lowercase letters, digits, `-`, or `_`, and start with a letter.
+**Choose a role.** When you invite someone, pick from the defined roles. On v2, the least-access role that can see conversations is preselected; on v1, **Operator** is. Roles with `operator.admin` need confirmation. With no roles defined, add one in config first. Role names use 1–64 lowercase letters, digits, `-`, or `_`, and start with a letter.
 
 **Change a role.** An owner or `operator.admin` administrator uses **Settings → Team → Roles** (`users.setRole`). The member's connections close, and they reconnect with the new permissions without another device approval. Lowering the role also [stops their running work](/en/concepts/multi-user#lowering-someones-role). Editing a role definition also reconnects affected members.
 
@@ -252,9 +252,9 @@ The sandbox does not cover every execution path. Before you invite someone you d
 On v1, unlinking is permanent: every member and device is removed, the address stops working, and no account can use the claw's name again. Conversations and other local data stay. Unlink on the computer that runs the claw, or run `openclaw id unlink`. For v2 behavior and an unreachable Discovery service, see [the CLI reference](/en/cli/id#unlink).
 </Warning>
 
-**Access page.** Open **Remote access** in the sidebar's Users section, or `/access`. It appears for owners and members with `operator.read` while OpenClaw ID is on, so the `viewer` and `guest` presets do not see it. Members see only their own role. In an approved owner browser, use **People** to invite someone, approve or deny requests, change roles, and remove members. Choosing **Review** in **Notifications** opens a request without approving it.
+**Remote access page.** Open **Remote access** in the sidebar's Users section, or `/access`. It appears for owners and members while OpenClaw ID is on. On v2, all members see only their own devices and recovery kit; on v1, only their role. Use it to add devices, invite people, approve requests, and change or remove access. See [Remote access page](/en/web/remote-access).
 
-- **End someone's access:** remove them on **Access**. **Settings → Devices** and `openclaw devices list` mark OpenClaw ID browsers, but cannot remove them or revoke their tokens.
+- **End someone's access:** remove them on **Remote access**. On v2, access ends at once; [stopping their commands](/en/gateway/background-process#durable-processes) can take longer. **Settings → Devices** and `openclaw devices list` only mark these browsers.
 - **Member names** come from the OpenClaw ID account, or from the part of the email before the `@`. On their first visit, members can set a name and photo, or do it later in **Settings → Profile**.
 - **Move to new keys:** run `openclaw id rebind` with your recovery kit on the computer that runs the claw. Use it for lost or leaked key files, a new computer, or rotation. Devices, people, nodes, and invites stay. It works with remote access off. See [CLI](/en/cli/id).
 - **Recovery kit:** v1 has no owner reset, so store the kit safely. v2 has a [full reset](/en/cli/id#reset-all-remote-access).
@@ -263,25 +263,27 @@ If you upgrade from 2026.12.1, `openclaw update` or `openclaw doctor --fix` remo
 
 ### Join a v2 claw
 
-1. Open the invitation link in the browser you want to use and continue with the invited OpenClaw ID. If you're already signed in, check the account shown before you continue.
+1. Open the invitation link in the browser you want to use and continue with the invited OpenClaw ID. If already signed in, check the account shown first.
 2. Compare both groups of four characters with the owner.
 3. Wait for the owner to check your account and role in **People → Remote access** and approve. An invitation or sign-in alone gives no access.
 
-Under **Your devices**:
+On **Remote access**:
 
-- Save an optional recovery kit. It restores your access until you replace or clear it, the owner removes you, or remote access is reset.
-- To add a browser, choose **Use another of my devices** or **Ask the claw owner**. Only the person you choose can approve the code.
+- Under **Recovery kit**, save an optional kit. It restores your access until you get a new one or turn it off, the owner removes you, or remote access is reset.
+- To add a browser, choose **Approve with a code instead**, then **Use another of my devices** or **Ask the claw owner**. Only that person can approve.
+- [Lost browser keys or a misused kit](/en/cli/id#use-a-recovery-kit)
 - If cancelling a request isn't confirmed, check **Your devices** before starting again.
-- Removing a device also removes the devices it approved. Removing an owner device, which you must do from a different owner device, also disconnects its linked tool node, but not separately invited nodes.
+- Removing a device also removes the devices it approved and, for an owner device, its linked tool node. Separately invited nodes stay. Remove owner devices from another owner device.
+- [Expiry](/en/gateway/config-gateway#openclaw-id-protocol) removes only the idle device and its linked tool node. If you no longer trust an expired device, remove any others you don't trust.
 
-Signing out closes the dashboard but keeps the device approved. After a role change, sign in again. After removal or a [full reset](/en/cli/id#reset-all-remote-access), ask for a new invitation; work that depended on your old access does not restart by itself. If the owner invites you again while you are a member, approval adds the new device and applies the new invitation's role.
+Signing out closes the dashboard but keeps the device approved. After a role change, sign in again. After removal or a [full reset](/en/cli/id#reset-all-remote-access), ask for a new invitation; work that used your old access doesn't resume automatically. If you're invited again while a member, approval adds the new device and applies the new role.
 
 ### Invite someone who already has a profile
 
-1. On **Access → Invite someone**, choose **Existing person on this claw**. The list shows personal profiles without a linked OpenClaw ID, such as a teammate's Tailscale profile. For a new person, leave **Create a new person** selected.
-2. When they ask to join, check **Will join as** on the approval card and approve.
+1. On **Remote access → Invite**, choose them under **Do they already use this claw?** (v1: **Existing person on this claw**). The list shows personal profiles without a linked OpenClaw ID, such as a teammate's Tailscale profile.
+2. When they ask to join, check **Joins as** (v1: **Will join as**) and approve.
 
-Approval links their OpenClaw ID to that profile, keeps their name and conversations, and assigns the invite's role. The emails do not need to match. If the profile was deleted, merged, or linked elsewhere before approval, the Gateway uses the normal new-member path and explains why on **Access**.
+Approval links their OpenClaw ID to that profile, keeps their name and conversations, and assigns the invite's role. The emails do not need to match. If the profile was deleted, merged, or linked elsewhere before approval, the Gateway uses the normal new-member path and explains why on **Remote access**.
 
 ### How the tunnel reaches the Gateway
 
@@ -298,11 +300,11 @@ If status reports `keys_missing` or `key_mismatch`, for example after a restore 
 
 ### Owner alerts
 
-Owners get an alert for sign-in requests, join requests, recovery-kit uses, and refused keys. It appears in **Notifications**, through Web Push, and as a chat app direct message to the linked owner. You can approve only on an owner device. See [OpenClaw ID owner alerts](/en/web/notifications#openclaw-id-owner-alerts).
+Owners get an [alert](/en/web/notifications#openclaw-id-owner-alerts) for sign-in requests, join requests, recovery-kit uses, and refused keys: in **Notifications**, Web Push, and a chat app direct message to the linked owner. On v2, uses of the owner's own kit don't appear in **Notifications**. You can approve only on an owner device.
 
 ### Membership
 
-Removing a member or device closes its connections and sessions, revokes its device tokens, and cancels its active runs. Transcripts are kept up to that point.
+Removal closes connections and revokes device tokens. A removed member's work stops. A removed device's work stops on v1, but [continues on v2](/en/cli/id#after-you-remove-a-device). Transcripts stay.
 
 ## Local model lean mode
 

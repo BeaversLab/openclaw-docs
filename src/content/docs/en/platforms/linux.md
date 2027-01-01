@@ -21,6 +21,12 @@ OpenClaw CLI for new terminals and stays in the system tray when its window is
 closed. Importing Claude Code, Codex, or Hermes memories is offered during
 onboarding and under **Settings → Import Memory**.
 
+During local setup, the app makes the default `~/.openclaw` folder and its
+launcher and runtime directories private (`0700`) when it can verify ownership.
+It leaves custom locations and shared folders such as `~/.config` alone. If
+setup names a folder, [check its permissions](/en/cli/gateway/restart-and-supervision#install-identity)
+before retrying. Reinstalling won't fix a shared folder.
+
 On Windows, use [Windows Hub](/en/platforms/windows#recommended-windows-hub); stable
 downloads of the [Windows Tauri app](/en/platforms/windows#backup-tauri-desktop-app)
 are paused. The macOS Tauri build is an opt-in test bundle named
@@ -41,9 +47,23 @@ Or mark the AppImage executable and run it. AppImages need FUSE 2
 (`sudo apt install libfuse2`, or `libfuse2t64` on Ubuntu 24.04+); without it,
 run with `APPIMAGE_EXTRACT_AND_RUN=1`.
 
-AppImages update themselves. The `.deb` does not add an APT repository, so
-install new versions yourself. Updating the app does not change an existing
-Gateway service.
+AppImages update themselves. If you chose an AppImage to open `openclaw://`
+links, **run the updated AppImage once at the original path before moving or
+renaming it**. This lets OpenClaw recognize the app you chose. If you already
+moved it and links stopped working, put it back under its original filename,
+run it once, then move it and launch it again. Use a path without spaces if
+`xdg-open` cannot launch it.
+
+If link registration times out on a slow drive, allow more time at launch.
+For example, `OPENCLAW_TIMEOUTS='{"desktop.linux-link-lookup":15000}' openclaw-desktop`
+raises the lookup limit from 5 to 15 seconds. Use whole milliseconds from 1 to 2147000000.
+The desktop app reads this value from its launch environment.
+`xdg-mime` gets 40% of the remaining time and another 20% to exit. The rest
+allows for GIO and file checks. After the limit, the app defers registration
+until the next launch. Writes already underway finish normally.
+
+The `.deb` does not add an APT repository, so install new versions yourself.
+Updating the app does not change an existing Gateway service.
 
 ### Desktop compatibility
 
@@ -324,9 +344,16 @@ In custom units:
 - Set an explicit heap limit with native-memory headroom. Only the managed
   installer sizes the heap for you.
 
-Doctor and Gateway status flag `user@<uid>.service` timeouts under 90s
-(Ubuntu 24.04: 5s):
-`systemctl show user@$(id -u).service -p TimeoutStopUSec`.
+Doctor and Gateway status flag `user@<uid>.service` stop timeouts under 90 seconds.
+On Ubuntu 24.04, the timeout can be 5 seconds. `openclaw update status` also
+warns when it can inspect the local Gateway user service. It skips this check
+in Nix mode.
+
+To check directly, run this on the host as the user who runs the Gateway:
+
+```bash
+systemctl show user@$(id -u).service -p TimeoutStopUSec
+```
 
 In `/etc/systemd/system/user@<uid>.service.d/zz-openclaw-stop-timeout.conf`,
 set `TimeoutStopSec=90` under `[Service]`. Use `330` for a 5-minute

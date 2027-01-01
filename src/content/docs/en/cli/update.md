@@ -173,6 +173,7 @@ too large to read from the CLI, use `openclaw gateway call update.status`.
 | `runStatusPending: "offline-maintenance"`     | Database maintenance is running. Retry later.                                                                                                                                   |
 | `runStatusError`                              | History could not be read. Run fields are omitted.                                                                                                                              |
 | `inspectionErrors`                            | Sections that stalled or failed, with `section` and `message`.                                                                                                                  |
+| `serviceDefinition.warnings`                  | Service warnings, including [systemd shutdown limits](/en/platforms/linux#gateway-service-systemd).                                                                                |
 | `owedSteps`                                   | [Owed steps](/en/cli/update/how-updates-run#owed-steps) with `id`, `runId`, and `reason`. Absent when nothing is owed.                                                             |
 | `migrationWarnings`, `migrationWarningsError` | Unfinished plugin data or settings upgrades and their repair commands.                                                                                                          |
 | `historicalMigrationNotices`                  | `Past session import` notices for skipped legacy entries.                                                                                                                       |
@@ -313,8 +314,8 @@ the new Gateway is ready, and roll back if it is not.
 Where possible, migrations run on copies, so a failed start leaves the original databases
 unchanged. This is not a backup: create a
 [verified backup](/en/cli/update/repair-and-recovery#before-updating-create-a-verified-backup)
-before a significant update. After a successful update, old recovery copies are removed
-automatically; see [`update cleanup`](/en/cli/update/repair-and-recovery#update-cleanup).
+before a significant update. Recovery copies can stay after an update; see
+[`update cleanup`](/en/cli/update/repair-and-recovery#update-cleanup).
 
 With PostgreSQL, the server needs space for both copies and the role needs `CREATE`.
 Stores too large to copy in time are migrated in place with a warning and have **no

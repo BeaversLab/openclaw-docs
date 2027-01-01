@@ -16,7 +16,7 @@ Several people who trust each other can use the same OpenClaw agent. Each sessio
 Everyone who can operate an agent can make it do anything that agent can do. Session ownership, sidebar visibility, and presence are usability features, not security boundaries. If people must not access each other's sessions, tools, credentials, or files, give them separate agents or separate gateway/host trust boundaries.
 </Warning>
 
-A Control UI administrator (`operator.admin`) can [manage any automation](/en/automation/cron-jobs#conversational-management) on the Gateway, including other people's.
+A Control UI administrator (`operator.admin`) can [manage any automation](/en/automation/cron-jobs#conversational-management) on the Gateway, including other people's. An automation still [runs as its owner](/en/automation/cron-jobs/how-it-works#who-a-job-runs-as) after someone else edits it.
 
 ## World-readable session links
 
@@ -45,11 +45,12 @@ Agents can do this with the [`sessions` tool](/en/concepts/session-tool#managing
 
 Assigning an owner does not change who has access. The new owner's [personal instructions](/en/concepts/user-model#personal-user-files-on-a-shared-gateway) apply to later turns, including other people's turns. Do not store secrets in them.
 
-| Action                  | Who can do it                                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------------------------- |
-| Archive or restore      | The creator (`operator.write`) or a Gateway admin (`operator.admin`). Assigned owners cannot.        |
-| Stop                    | People with `operator.write`, for sessions they created or own.                                      |
-| Ask the agent to rename | People with `operator.sessions.write`, for sessions they created. They cannot change other settings. |
+| Action                     | Who can do it                                                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Archive or restore         | The creator (`operator.write`) or a Gateway admin (`operator.admin`). Assigned owners cannot.                                                  |
+| Delete an archived session | Anyone with `operator.write` who can participate in the session; there is no creator check. Deleting an active session needs `operator.admin`. |
+| Stop                       | People with `operator.write`, for sessions they created or own.                                                                                |
+| Ask the agent to rename    | People with `operator.sessions.write`, for sessions they created. They cannot change other settings.                                           |
 
 An administrator can manage the sharing of old automations that have no creator. Before you upgrade, see [Creator namespace migration](/en/reference/database-schemas#creator-namespace-migration).
 

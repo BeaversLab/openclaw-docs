@@ -95,8 +95,9 @@ Setup adds one disabled **Proactive check** automation. See
 <a id="how-they-work-together" />
 <a id="retired-inferred-commitments" />
 
-OpenClaw does not create follow-ups from your conversations on its own. For reminders
-or scheduled work, create an explicit [automation](/en/automation/cron-jobs).
+OpenClaw does not create follow-ups from your conversations on its own. The agent may
+[suggest reminders](/en/automation/cron-jobs/how-it-works#suggested-reminders), and saves only
+the ones you choose. You can also ask for an [automation](/en/automation/cron-jobs).
 
 ## Related
 
